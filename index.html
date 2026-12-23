@@ -169,6 +169,48 @@
     var summary = null;
     var observationReadError = false;
 
+    // Restores the larger text setting from localStorage when available.
+    function loadTextSizePreference() {
+      var enabled = false;
+      try { enabled = localStorage.getItem("medsync-large-text") === "true"; } catch (error) {}
+      document.body.classList.toggle("large-text", enabled);
+      document.getElementById("text-size-toggle").setAttribute("aria-pressed", String(enabled));
+    }
+
+    loadTextSizePreference();
+
+    document.getElementById("text-size-toggle").addEventListener("click", function () {
+      var enabled = !document.body.classList.contains("large-text");
+      document.body.classList.toggle("large-text", enabled);
+      document.getElementById("text-size-toggle").setAttribute("aria-pressed", String(enabled));
+      try { localStorage.setItem("medsync-large-text", String(enabled)); } catch (error) {}
+    });
+
+    document.querySelectorAll(".tab-button").forEach(function (button) {
+      button.addEventListener("click", function () { showTab(button.getAttribute("data-tab")); });
+    });
+
+    // Shows one page section and marks its matching bottom navigation button.
+    function showTab(name) {
+      var panels = { home: "home-panel", checkin: "checkin-panel", share: "share-panel" };
+      Object.keys(panels).forEach(function (key) {
+        document.getElementById(panels[key]).hidden = key !== name;
+      });
+      document.querySelectorAll(".tab-button").forEach(function (button) {
+        if (button.getAttribute("data-tab") === name) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+    }
+
+    document.getElementById("doctor-share-link").addEventListener("click", function () { showTab("share"); });
+    document.getElementById("checkin-button").addEventListener("click", function (event) {
+      var button = event.currentTarget;
+      var checked = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", String(checked));
+      button.textContent = checked ? "Marked for today" : "I took them";
+      document.getElementById("checkin-status").textContent = checked ? "Marked on this device for today." : "Check-in cleared for today.";
+    });
+
     FHIR.oauth2.ready()
       .then(loadSummary)
       .then(showSummary)
@@ -244,6 +286,8 @@
     function showSummary(data) {
       document.getElementById("signed-out").hidden = true;
       document.getElementById("record").hidden = false;
+      document.getElementById("bottom-nav").hidden = false;
+      showTab("home");
       var patient = data.patient;
       document.getElementById("identity").textContent = [
         formatName(patient),
@@ -251,6 +295,8 @@
         patient.birthDate || "birth date not recorded",
         formatAge(patient.birthDate)
       ].join(" · ");
+      document.getElementById("greeting").textContent = greeting(patient);
+      renderActiveMedications(data.medications);
       fillList("problems", data.problems, function (item) { return codeText(item.code); });
       fillList("allergies", data.allergies, function (item) { return codeText(item.code); });
       fillList("medications", data.medications, medicationName);
@@ -322,6 +368,33 @@
       if (!value) return "";
       var date = new Date(value);
       return isNaN(date.getTime()) ? "" : " · " + date.toLocaleDateString();
+    }
+
+    // Builds a time-of-day greeting from the first available Patient name.
+    function greeting(patient) {
+      var hour = new Date().getHours();
+      var part = hour < 12 ? "Good morning" : (hour < 17 ? "Good afternoon" : "Good evening");
+      return part + ", " + (firstName(patient) || "there");
+    }
+
+    // Reads a first name defensively from the FHIR Patient name list.
+    function firstName(patient) {
+      var names = patient && Array.isArray(patient.name) ? patient.name : [];
+      var name = names.filter(function (item) { return item.use === "official"; })[0] || names[0];
+      return name && Array.isArray(name.given) && name.given[0] ? name.given[0] : "";
+    }
+
+    // Lists active MedicationRequest resources using their medication name.
+    function renderActiveMedications(items) {
+      var active = (items || []).filter(function (item) { return item.status === "active"; });
+      var list = document.getElementById("active-medications");
+      list.textContent = "";
+      active.forEach(function (item) {
+        var row = document.createElement("li");
+        row.textContent = medicationName(item);
+        list.appendChild(row);
+      });
+      document.getElementById("medications-empty").hidden = active.length > 0;
     }
 
     function fillList(id, items, label) {
