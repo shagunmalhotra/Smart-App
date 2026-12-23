@@ -40,7 +40,7 @@
     .medication-list, .summary-list { padding-left: 1.3rem; margin: .25rem 0 0; }
     .medication-list li, .summary-list li { margin: .4rem 0; }
     .checkin-button { margin-top: .75rem; }
-    .fine-print { color: #5E4A50; margin: .5rem 0 0; font-size: 16px; }
+    .fine-print { color: #5E4A50; margin: .5rem 0 0; font-size: 17px; }
     .check-card { background: #FFF1D6; color: #5A3205; }
     .check-card h2, .check-card h3 { color: #5A3205; }
     .success { color: #2F6B45; font-weight: 700; }
@@ -52,7 +52,7 @@
       border-top: 1px solid #F1E2D6; display: grid; grid-template-columns: repeat(3, 1fr);
       gap: .5rem; padding: .5rem max(1rem, calc((100vw - 48rem) / 2 + 1rem)) calc(.5rem + env(safe-area-inset-bottom));
     }
-    .tab-button { background: #fff; border: 2px solid transparent; color: #5E4A50; font-size: 16px; }
+    .tab-button { background: #fff; border: 2px solid transparent; color: #5E4A50; font-size: 17px; }
     .tab-button[aria-current="page"] { border-color: #8E2C55; color: #8E2C55; background: #FFF6EE; }
     .measurements { margin: 0; border-top: 1px solid #F1E2D6; }
     .measurement { display: grid; grid-template-columns: minmax(8rem, 1fr) 2fr; gap: .75rem; padding: .9rem 0; border-bottom: 1px solid #F1E2D6; }
@@ -241,7 +241,8 @@
         search(client, "MedicationRequest", id),
         search(client, "Immunization", id),
         search(client, "Observation", id),
-        searchRequestedObservations(client, id)
+        searchRequestedObservations(client, id),
+        searchActiveMedications(client, id)
       ]).then(function (rows) {
         summary = {
           patient: rows[0],
@@ -251,10 +252,20 @@
           immunizations: rows[4],
           results: rows[5],
           requestedObservations: rows[6].items,
-          observationReadError: rows[6].failed
+          observationReadError: rows[6].failed,
+          activeMedications: rows[7]
         };
         return summary;
       });
+    }
+
+    // Requests active medication orders for this patient and reads the returned Bundle entries for Today’s medicines.
+    function searchActiveMedications(client, patientId) {
+      return client.request("MedicationRequest?patient=" + encodeURIComponent(patientId) + "&status=active&_count=100")
+        .then(function (bundle) {
+          return ((bundle && bundle.entry) || []).map(function (entry) { return entry.resource; }).filter(Boolean);
+        })
+        .catch(function () { return []; });
     }
 
     // Requests only the listed patient observations, reads the returned Bundle entries, and reports failure separately so identity can still display.
@@ -288,7 +299,7 @@
         formatAge(patient.birthDate)
       ].join(" · ");
       document.getElementById("greeting").textContent = greeting(patient);
-      renderActiveMedications(data.medications);
+      renderActiveMedications(data.activeMedications);
       fillList("problems", data.problems, function (item) { return codeText(item.code); });
       fillList("allergies", data.allergies, function (item) { return codeText(item.code); });
       fillList("medications", data.medications, medicationName);
