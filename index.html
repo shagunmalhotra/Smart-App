@@ -252,7 +252,7 @@
 
       <section id="meds-panel" class="tab-panel" aria-labelledby="meds-heading" hidden>
         <h2 id="meds-heading" class="panel-title">My medicines</h2>
-        <p class="secondary-text">From SMART Demo Clinic. Tap <strong>Learn more</strong> to see how to take a medicine and what it’s for.</p>
+        <p class="secondary-text">From SMART Demo Clinic. Tap <strong>Learn more</strong> for what each medicine is for and notes from your clinic.</p>
         <section id="changes-card" class="card check-card" aria-labelledby="changes-heading" hidden>
           <h3 id="changes-heading">Recent changes</h3>
           <ul id="changes" class="change-list"></ul>
@@ -539,8 +539,7 @@
       return li;
     }
 
-    // "Learn more": what's in the prescription, plus a link to trusted
-    // medicine information (MedlinePlus, U.S. National Library of Medicine).
+    // "Learn more": only what the clinic put in the prescription.
     function fillDetails(details, item) {
       var dl = document.createElement("dl");
       var reason = (item.reasonCode || []).map(codeText).filter(Boolean).join(", ")
@@ -554,32 +553,20 @@
         if (dr.expectedSupplyDuration && dr.expectedSupplyDuration.value) supply.push(dr.expectedSupplyDuration.value + " " + (dr.expectedSupplyDuration.unit || "days") + " per fill");
         if (supply.length) addDetail(dl, "Refills", supply.join(" · "));
       }
+      // Notes the clinic wrote for this prescription (MedicationRequest.note),
+      // e.g. side effects to watch for or things to avoid. Only clinic-approved
+      // information is shown here.
+      var notes = (item.note || []).map(function (n) { return n.text; }).filter(Boolean)
+        .filter(function (t) { return t.indexOf("Patient reports") !== 0; });
+      addDetail(dl, "Notes from your clinic", notes.length ? notes.join(" ") :
+        "Your clinic hasn’t added notes for this medicine yet. Ask your pharmacist or doctor about side effects and anything to avoid while taking it.", !notes.length);
       details.appendChild(dl);
-      var more = document.createElement("p");
-      more.innerHTML = '<strong>Side effects, and what not to take with it</strong><br><span class="ask">Read trusted information, and always check with your pharmacist before adding any other medicine, vitamin or supplement.</span><br>';
-      var link = document.createElement("a");
-      link.className = "info-link";
-      link.href = medlinePlusUrl(item);
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "Read about this medicine on MedlinePlus ↗";
-      more.appendChild(link);
-      details.appendChild(more);
     }
+
     function addDetail(dl, term, text, muted) {
       var dt = document.createElement("dt"); dt.textContent = term;
       var dd = document.createElement("dd"); dd.textContent = text; if (muted) dd.className = "ask";
       dl.appendChild(dt); dl.appendChild(dd);
-    }
-
-    function medlinePlusUrl(item) {
-      var codings = (item.medicationCodeableConcept && item.medicationCodeableConcept.coding) || [];
-      var rx = codings.filter(function (c) { return /rxnorm/i.test(c.system || ""); })[0];
-      if (rx && rx.code) {
-        return "https://connect.medlineplus.gov/application?mainSearchCriteria.v.cs=2.16.840.1.113883.6.88&mainSearchCriteria.v.c="
-          + encodeURIComponent(rx.code) + "&informationRecipient.languageCode.c=en";
-      }
-      return "https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query=" + encodeURIComponent(medicationName(item));
     }
 
     // Recent changes: new prescriptions (last 90 days), stopped medicines, and
