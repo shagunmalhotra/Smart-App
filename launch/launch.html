@@ -42,7 +42,7 @@
     .scan-button { width: 100%; min-height: 58px; border: 0; border-radius: 18px; background: #F0905C; color: #1F3439; font-weight: 700; font-size: 18px; }
     .scan-button:hover { background: #F5A578; }
     .found-card { background: #fff; border: 1px solid #DCD6BC; border-radius: 24px; padding: 1.4rem; box-shadow: 0 2px 0 #E8E2C8; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .35rem; }
-    .found-card[hidden], .scanner[hidden] { display: none; }
+    .found-card[hidden], .scanner[hidden], .intro[hidden], .privacy-note[hidden], .demo-footnote[hidden] { display: none; }
     .found-check { width: 64px; height: 64px; border-radius: 50%; background: #E3EAE8; display: grid; place-items: center; margin-bottom: .4rem; }
     .found-check svg { width: 32px; height: 32px; }
     .found-label { color: #4E605F; font-size: 15px; margin: 0; }
@@ -51,6 +51,8 @@
     .continue-button { width: 100%; min-height: 58px; border: 0; border-radius: 18px; background: #2F4F57; color: #fff; font-weight: 700; font-size: 18px; }
     .continue-button:hover { background: #1F3A41; }
     .continue-button:disabled, .scan-button:disabled { opacity: .6; cursor: default; }
+    .clinic-bar { display: flex; align-items: center; gap: .45rem; margin: -1.4rem -1.4rem .4rem; padding: .7rem 1.2rem; border-radius: 24px 24px 0 0; background: #EEF2F1; color: #3D6B5E; font-size: 13px; font-weight: 700; border-bottom: 1px solid #DCD6BC; }
+    .demo-footnote { color: #7A3410; font-size: 14px; text-align: center; margin: .9rem 0 0; }
     .demo-banner { display: flex; gap: .6rem; align-items: flex-start; background: #FCE4D4; color: #7A3410; border-radius: 16px; padding: .8rem 1rem; font-size: 14px; line-height: 1.45; margin-bottom: 1rem; }
     .demo-banner svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }
     .clinic-step { background: #fff; border: 1px solid #DCD6BC; border-radius: 24px; padding: 1.4rem; box-shadow: 0 2px 0 #E8E2C8; display: flex; flex-direction: column; gap: .9rem; }
@@ -118,32 +120,32 @@
 
     <section id="found" class="found-card" hidden aria-live="polite">
       <div class="found-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3D6B5E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>
-      <p class="found-label">Found your clinic</p>
+      <p class="found-label">Connecting you to</p>
       <h2 id="found-name" class="found-name">SMART Demo Clinic</h2>
-      <p class="found-note">Test data · setup code <strong id="found-code">MED-4821</strong></p>
+      <p class="found-note">Next, sign in so MedSync can get your medicines from this clinic.</p>
+      <span id="found-code" hidden>MED-4821</span>
       <button id="continue-setup" class="continue-button" type="button">Continue</button>
     </section>
 
     <section id="activate" class="clinic-step" hidden aria-labelledby="activate-heading">
-      <div class="demo-banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Demo: in real life, this step happens on your clinic's own website, not inside MedSync.</span></div>
-      <div class="clinic-badge"><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4F57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5L12 3l8 2.5V21"/><path d="M2 21h20M10 21v-5h4v5"/></svg></span><span id="activate-clinic">SMART Demo Clinic</span></div>
-      <h2 id="activate-heading">Activate your account</h2>
-      <p>Your clinic created this account for you when they checked your ID. Your setup code links it to your health record.</p>
+      <div class="clinic-bar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>SMART Demo Clinic · secure sign-in</span></div>
+      <h2 id="activate-heading">Confirm your setup code</h2>
+      <p>This is the code from the QR code your clinic gave you.</p>
       <label class="field-label" for="setup-code">Setup code<input id="setup-code" class="field" type="text" readonly value="MED-4821"></label>
-      <p>We'll text a sign-in code to the phone number your clinic has on file: <strong style="white-space: nowrap">•••-•••-0187</strong></p>
-      <button id="send-code" class="continue-button" type="button">Text me a sign-in code</button>
+      <p>We’ll text a sign-in code to the phone number we have on file, ending in <strong style="white-space: nowrap">0187</strong>.</p>
+      <button id="send-code" class="continue-button" type="button">Text me a code</button>
     </section>
 
     <section id="verify" class="clinic-step" hidden aria-labelledby="verify-heading">
-      <div class="demo-banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Demo: no text is really sent. Use the code <strong>123456</strong>.</span></div>
-      <h2 id="verify-heading">Enter your sign-in code</h2>
-      <p>We sent a 6-digit code to <strong style="white-space: nowrap">•••-•••-0187</strong>.</p>
+      <div class="clinic-bar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>SMART Demo Clinic · secure sign-in</span></div>
+      <h2 id="verify-heading">Enter the code we texted you</h2>
       <label class="field-label" for="otp">6-digit code<input id="otp" class="field" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"></label>
+      <p class="field-hint">Demo: no text is sent. Use <strong>123456</strong>.</p>
       <p id="otp-error" class="step-error" role="alert"></p>
       <button id="verify-code" class="continue-button" type="button">Sign in</button>
-      <p class="field-hint">Next, you'll be asked to let MedSync read your medicines.</p>
     </section>
 
+    <p class="demo-footnote" id="demo-footnote" hidden>Demo: in real life these two screens belong to your clinic’s own sign-in page, which MedSync opens for you.</p>
     <p id="status" role="status" aria-live="polite"></p>
     <p id="error" role="alert"></p>
     <p class="privacy-note">You'll sign in on your clinic's own page. MedSync never sees your password.</p>
@@ -168,14 +170,18 @@
 
     var stepTitles = {
       scanner: ["Scan your clinic's code", "Your clinic's staff will give you this code when they set you up."],
-      found: ["Scan your clinic's code", "Your clinic's staff will give you this code when they set you up."],
-      activate: ["Sign in to your clinic", "This links MedSync to your record at the clinic."],
-      verify: ["Sign in to your clinic", "This links MedSync to your record at the clinic."]
+      found: ["We found your clinic", ""],
+      activate: ["Sign in to your clinic", ""],
+      verify: ["Sign in to your clinic", ""]
     };
 
     function showStep(id) {
       document.querySelector("main > h1").textContent = stepTitles[id][0];
-      document.querySelector("main > .intro").textContent = stepTitles[id][1];
+      var intro = document.querySelector("main > .intro");
+      intro.textContent = stepTitles[id][1];
+      intro.hidden = !stepTitles[id][1];
+      document.getElementById("demo-footnote").hidden = !(id === "activate" || id === "verify");
+      document.querySelector(".privacy-note").hidden = id === "scanner";
       ["scanner", "found", "activate", "verify"].forEach(function (step) {
         document.getElementById(step).hidden = step !== id;
       });
@@ -299,9 +305,11 @@
     function authorize(patientId) {
       // Slot 2 is the patient id. Slot 5 (the 1) is skip_login, so the sandbox
       // does not show its 10-person dropdown.
+      // Slot 6 (skip_auth = 1) approves the requested scopes automatically in
+      // the sandbox, as if the patient already agreed during clinic setup.
       var launchOptions = [
         3, patientId, "", "AUTO",
-        1, 0, 0,
+        1, 1, 0,
         "", "", "", "", "", "", "",
         0, 1, ""
       ];
