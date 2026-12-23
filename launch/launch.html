@@ -349,11 +349,12 @@
     function authorize(patientId) {
       // Slot 2 is the patient id. Slot 5 (the 1) is skip_login, so the sandbox
       // does not show its 10-person dropdown.
-      // Slot 6 (skip_auth = 1) approves the requested scopes automatically in
-      // the sandbox, as if the patient already agreed during clinic setup.
+      // Slot 6 (skip_auth = 0) keeps the sandbox's "Authorize App Launch"
+      // screen, so the patient sees the requested scopes and taps Approve.
+      // Slot 1 (3) is the launch type: patient standalone.
       var launchOptions = [
         3, patientId, "", "AUTO",
-        1, 1, 0,
+        1, 0, 0,
         "", "", "", "", "", "", "",
         0, 1, ""
       ];
