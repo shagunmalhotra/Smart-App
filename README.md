@@ -2,168 +2,289 @@
 
 **All your medicines, in one list.**
 
-MedSync is a patient-facing SMART on FHIR app for people who see several doctors and take several medicines. It pulls the patient's medicines, allergies, weight and height from their clinic's FHIR server. It turns that record into a simple daily routine, lets the patient flag anything that looks wrong, and lets them share an up-to-date list with any doctor through a QR code that expires after 30 minutes.
+MedSync is a patient-facing SMART on FHIR app for people who see several doctors and take several medicines. It reads the patient's medicines, allergies, weight and height from their clinic's FHIR server. It turns that record into a simple daily routine, lets the patient flag anything that looks wrong, and shares an up-to-date list with any doctor through a QR code that expires after 30 minutes.
 
-All data is synthetic. It comes from the SMART Health IT R4 sandbox. This is a demo and not medical advice.
+All data is synthetic, from the SMART Health IT R4 sandbox. This is a demo and not medical advice.
 
-- **Live app:** https://shagunmalhotra.github.io/Smart-App/
-- **Repository:** https://github.com/shagunmalhotra/Smart-App
+- **Application link:** https://shagunmalhotra.github.io/Smart-App/
+- **Repository link:** https://github.com/shagunmalhotra/Smart-App
 
-## The problem
+## Launch instructions
 
-Patients who see a family doctor, specialists and a hospital often end up with medicine lists that don't match. Each doctor sees only part of the picture, and the patient is asked to remember everything at every visit. Older patients with many prescriptions carry the most risk, for example a weekly medicine taken daily by mistake, or a stopped medicine that's still being taken.
+**First URL to open:** https://shagunmalhotra.github.io/Smart-App/
 
-MedSync gives the patient one list from their clinic's record. It also lets them report mismatches back to the clinic and hand an accurate list to a new doctor in seconds.
+Use a private or incognito window. A phone works best, or a desktop browser narrowed to phone width.
 
-## Designed as a phone app
+**Sandbox:** SMART Health IT R4 sandbox (https://launch.smarthealthit.org/). You don't need to open the launcher yourself, because MedSync builds the sandbox address for you.
 
-MedSync is designed as a mobile app for patients. It has:
+**Launch mode:** standalone patient launch.
 
-- a phone-sized layout,
-- large tap targets,
-- an adjustable text size (the **A A** button),
-- plain language,
-- bottom tab navigation like a native app.
+**Public configuration values:** you don't need to enter any. The client ID is `my_web_app`, the test patient is `brownbag-recon-miley` (Miley Reconcyrus, synthetic), and both are already in the code.
 
-For this project it's built and hosted as a SMART on FHIR web app, so it can be launched from a link and tested against the SMART sandbox. In a real rollout it would be packaged as an iOS and Android app, which is easier than a browser for older patients to open.
-
-## How to launch and test it
-
-**Where to start:** open https://shagunmalhotra.github.io/Smart-App/ on a phone, or in a desktop browser narrowed to phone width. Use a private or incognito window so no earlier sign-in is reused.
-
-**FHIR server:** SMART Health IT R4 sandbox (https://launch.smarthealthit.org/).
-
-**Launch type:** standalone patient launch. The patient opens the app directly instead of from inside an EHR.
-
-**Test patient:** Miley Reconcyrus (synthetic), FHIR id `brownbag-recon-miley`.
-
-**Steps:**
+**Steps, in order:**
 
 1. On the welcome screen, tap **Scan my clinic's QR code**.
-2. Tap **Simulate scanning the clinic's code**. In real life, the clinic would show this code at the patient's visit. The app shows **"We found your clinic!"** Tap **Continue**.
+2. Tap **Simulate scan (demo)**. The app shows **"We found your clinic!"** Tap **Continue**.
 3. The setup code **MED-4821** is already filled in from the scanned QR code. Tap **Text me a code**.
-4. Enter the demo one-time code **123456** and continue.
-5. MedSync starts the real SMART sign-in with the sandbox. The sandbox approves the requested scopes and sends the patient back to the app.
+4. Enter the demo one-time code **123456** and tap **Sign in**.
+5. The browser goes to the sandbox's authorization server, which approves the request and sends you back to MedSync.
 
-**What success looks like:** the Home screen greets **Miley** and shows "Connected to SMART Demo Clinic". It also shows the day's medicines grouped by time of day, with a progress ring.
+**What a successful launch shows:**
 
-**Other pages:**
+- The Home screen says **"Good morning/afternoon/evening, Miley"** and "Connected to SMART Demo Clinic".
+- **To take today** lists metformin (Morning and Evening), sertraline, lisinopril and atorvastatin (Once today), and methotrexate (Once a week).
+- The progress ring shows **0/5 doses**.
 
-- `health.html` is a simple check that the site is being served.
-- `launch.html` at the repository root is a direct developer launch that skips the clinic setup screens.
+**To try sharing (Requirement 6):**
 
-## What the app does
+1. Open the **Share** tab and tap **Make my QR code**.
+2. Scan the QR code with a phone camera, or open the link under it. The SMART Health Link viewer opens Miley's medicine list.
 
-**Home (today's medicines)**
+**If something goes wrong:**
 
-- Medicines are grouped into Morning, Midday, Evening, Bedtime, "Once today" and "Only when needed". The grouping comes from the prescription's timing: `timing.repeat.when`, `timeOfDay`, `timing.code` (BID, TID, QID, QHS), or frequency and period.
-- "Every 8 hours" is read as 3 times a day.
-- Weekly medicines, such as methotrexate, go in a separate **"Once a week – NOT every day"** group. Taking methotrexate daily instead of weekly is a well-known, dangerous medication error.
-- Medicines given in hospital are left off the home lists, because the patient doesn't take them at home. The app treats a medicine as given in hospital if it's marked `inpatient` or given by IV or injection.
-- The patient ticks each dose after taking it, and the progress ring updates.
-- A notice shows any new or stopped medicines from the last 90 days.
+- **Signed in automatically:** if MedSync opens already signed in, sign out or use a new private window.
+- **Health check:** `health.html` confirms the site is being served.
 
-**Medicines**
+---
 
-- Each medicine shows how to take it in plain words, for example "1 tablet, twice a day". Meal timing ("with meals", "before meals") is shown only when the prescription includes it.
-- **Learn more** shows only information from the clinic's record: what it's for, how to take it, who prescribed it, refills, and notes from the clinic. MedSync never adds outside drug information, so everything the patient reads is clinician-approved.
-- **Something wrong?** lets the patient report that they stopped a medicine, take it differently, or that it isn't theirs.
+## Requirement 1: Working app and clear purpose
 
-**My info**
+**Who it's for:** patients, especially older adults, who take several medicines prescribed by different doctors.
 
-- Shows name, date of birth, weight, height and allergies.
-- **Fix it** and **Add allergy** save corrections for the clinic to review. The app never changes the clinic's record.
+**The problem:**
 
-**Share with a doctor**
+- Each doctor sees only part of a patient's medicine list, and the patient is asked to remember everything at every visit.
+- Lists that don't match lead to errors. Examples: a weekly medicine taken daily, a stopped medicine still being taken, or an allergy one doctor doesn't know about.
 
-- Creates a **SMART Health Link** QR code with the patient's medicines, allergies, weight and any corrections they reported.
-- The link is encrypted and **stops working after 30 minutes**. A countdown shows how long is left.
-- Another doctor scans it with a phone camera and sees the list in the SMART Health Link viewer, with no account or portal needed.
+**What the user can do:**
 
-## How SMART on FHIR is used
+- **Set up with their clinic:** connect by scanning a QR code from their clinic plus a texted code (simulated in this demo), followed by a real SMART sign-in.
+- **Home:** see today's medicines grouped by time of day (Morning, Midday, Evening, Bedtime, Once today, Only when needed, Once a week) and tick each dose after taking it. See a notice when a medicine was recently started or stopped.
+- **Medicines:**
+  - Read how to take each medicine in plain words, for example "1 tablet, twice a day".
+  - Open **Learn more** for the clinic's own information: what it's for, who prescribed it, refills and clinic notes.
+  - Report a problem with **Something wrong?**
+- **My info:** check name, date of birth, weight, height and allergies, and use **Fix it** or **Add allergy** to send corrections for the clinic to review.
+- **Share:** make a QR code (a SMART Health Link) that another doctor can scan to see the current list. It expires after 30 minutes.
 
-The app uses the [HL7 SMART App Launch](https://hl7.org/fhir/smart-app-launch/app-launch.html) framework through the `fhirclient.js` library (version 3.0.1).
+**Designed as a phone app:**
 
-**Launch type:** standalone patient launch, started from `launch/launch.html`.
+- MedSync is designed for phones, with large tap targets, an adjustable text size (the **A A** button), plain language and bottom tab navigation.
+- For this project it's hosted as a SMART on FHIR web app so it can run against the sandbox. A real rollout would package it as an iOS and Android app.
 
-**iss (the FHIR server):**
+**What changed from the starter app:** the starter app signed a patient in and showed a general patient summary with a button to create a SMART Health Link. MedSync turns that into a focused medicine-reconciliation app:
 
-- The app builds the sandbox's FHIR base URL from the clinic QR code's server address.
-- `fhirclient.js` reads the server's `.well-known/smart-configuration` file to find the authorization and token endpoints. This step is called discovery.
+- **Clinic setup flow:** a QR-code setup flow (scan, setup code, texted code) before the SMART sign-in.
+- **Daily schedule:** a schedule built from each prescription's dosage timing, with safety rules:
+  - weekly medicines are never shown as daily,
+  - "every 8 hours" is read as 3 times a day,
+  - medicines given in hospital (inpatient, IV or injection) are kept off the home lists.
+- **Dose ticks:** dose ticks with a daily progress ring, saved on the device.
+- **Plain-language directions:** plain-language dosing, and **Learn more** that shows only clinic-provided information.
+- **Changes notice:** a notice for new and stopped medicines.
+- **Patient corrections:** corrections to medicines, personal details and allergies, which are also included when sharing.
+- **Focused sharing:**
+  - a focused shared summary (medicines, allergies, weight and patient corrections),
+  - a 30-minute expiry with a countdown,
+  - a QR code shown in the app.
+- **Fewer scopes:** scopes trimmed to only the resources MedSync needs.
+- **New design:** a new phone-first design and navigation.
+
+## Requirement 2: FHIR data retrieval and use
+
+**Sandbox:** SMART Health IT R4 sandbox. The FHIR base URL is built by `launch/launch.html` from the clinic QR's server address (`https://launch.smarthealthit.org/v/r4/sim/…/fhir`).
+
+**Resources and requests:** all requests are reads for the patient in context. They're made in `loadData()` in `index.html` through the authorized client.
+
+- **Patient** with `client.patient.read()` gives name and date of birth, for the greeting and My info.
+- **MedicationRequest** with `MedicationRequest?patient={id}` gives the medicine list. The app uses:
+  - `status` and `authoredOn` for current, new and stopped medicines,
+  - `medicationCodeableConcept` for the name,
+  - `dosageInstruction` (`timing.repeat`, `doseAndRate`, `route`, `asNeeded`, `additionalInstruction`, `patientInstruction`) for the schedule and how to take it,
+  - `category` to find hospital medicines,
+  - `requester`, `reasonCode`, `note` and `dispenseRequest` for Learn more.
+- **AllergyIntolerance** with `AllergyIntolerance?patient={id}` gives allergies, reactions and criticality.
+- **Observation** with `Observation?patient={id}&code=http://loinc.org|29463-7` (weight) and `…|8302-2` (height) returns all matching readings. `newestObservationFor()` sorts them by date and keeps the latest weight and height.
+
+**How the resources relate:**
+
+- Every MedicationRequest, AllergyIntolerance and Observation points to the Patient through its `subject` or `patient` reference.
+- The app always searches with the patient id from the SMART launch (`client.patient.id`), so it only ever reads the signed-in patient's records.
+- MedicationRequest's `requester` points to the Practitioner who prescribed it, which appears as "Prescribed by".
+
+**How the app uses the responses:**
+
+- **Home and Medicines:** `renderToday()` groups active MedicationRequests into time-of-day sections using `slotsFor()`. `howToTake()` turns the dosage into plain words, and `renderMedicines()` builds the medicine cards.
+- **Changes notice:** `renderChanges()` compares `status` and `authoredOn` to show new (last 90 days) and stopped medicines.
+- **My info:** `renderAbout()` and `renderAllergies()` fill My info.
+- **Sharing:** `ipsBundle()` puts the same resources into an International Patient Summary-style FHIR document Bundle for sharing (see Requirement 6).
+
+## Requirement 3: SMART workflow and settings
+
+**Library (SDK):** `fhirclient.js` version 3.0.1 from SMART Health IT, loaded from jsDelivr.
+
+**Launch type:**
+
+- MedSync uses a **standalone patient launch**. The patient starts MedSync on their own, from the app's welcome screen, instead of from inside an EHR.
+- The server information (iss) comes from the clinic QR code's server address.
+- The launch context (which patient) comes from the authorization server: the `launch/patient` scope asks the server to pick the patient during authorization, and the server returns the patient id with the access token.
+
+**FHIR server base URL (iss):**
+
+- The server is the SMART Health IT R4 sandbox. `launch/launch.html` builds the iss from the sandbox address plus encoded sandbox options, and passes it to `authorize()`.
+- `fhirclient.js` then reads the server's SMART configuration at `{iss}/.well-known/smart-configuration` to find the authorization endpoint and token endpoint. This step is called discovery.
 
 **Client ID:**
 
-- The client ID is `my_web_app`. It's a public identifier, not a secret.
-- MedSync is a public client running in the browser, so it has no client secret. It uses PKCE to protect the authorization code exchange instead.
-- No passwords, secrets or tokens are stored in the code.
+- The client ID is `my_web_app`. It's a public name that tells the authorization server which application is asking.
+- A **client secret** is a private password that proves an app's identity, used only by apps with a server. MedSync runs in the browser, so it has no secret. Instead it uses **PKCE**: a one-time random code that proves the same app that started sign-in is the one finishing it.
+- An **access token** is different again. It's the short-lived key the server issues after authorization, and it's what actually allows FHIR requests.
 
-**Scopes (least privilege; MedSync only reads):**
+**Scopes (requested in `launch/launch.html`):**
 
-- `launch/patient` asks the server to choose a patient context.
-- `openid fhirUser` returns an ID token identifying the signed-in user.
-- `patient/Patient.read` reads name and date of birth.
-- `patient/MedicationRequest.read` reads the medicine list.
-- `patient/AllergyIntolerance.read` reads allergies.
-- `patient/Observation.read` reads weight (LOINC 29463-7) and height (LOINC 8302-2).
+- `launch/patient` asks the server to set a patient context for a standalone launch.
+- `openid fhirUser` returns an ID token that identifies the signed-in user.
+- `patient/Patient.read` reads the patient's name and date of birth.
+- `patient/MedicationRequest.read` reads the medicine list, the core of the app.
+- `patient/AllergyIntolerance.read` reads allergies, which doctors need alongside medicines.
+- `patient/Observation.read` reads weight and height, which affect dosing.
 
-**Redirect URI:** `index.html` (https://shagunmalhotra.github.io/Smart-App/index.html), where the server sends the patient back with an authorization code.
+MedSync only reads, so it asks for no write scopes.
 
-**`FHIR.oauth2.authorize()`:** called in `launch/launch.html`. It sends the patient to the sandbox's authorization endpoint with the client ID, scopes, redirect URI, state and PKCE challenge.
+**How granted scopes can differ:**
 
-**`FHIR.oauth2.ready()`:** called in `index.html` when the patient comes back. It checks the state and exchanges the authorization code for an access token at the token endpoint. Then it returns a client ready to make FHIR requests.
+- The server or the patient can grant fewer scopes than requested. The granted scopes come back in the token response.
+- If a search isn't allowed or fails, MedSync shows "We couldn't load …" for that section and the rest of the app keeps working.
 
-**Patient context:** every FHIR search uses `client.patient.id`, the patient chosen during authorization, never a hardcoded id. Examples: `MedicationRequest?patient=…`, `AllergyIntolerance?patient=…`, `Observation?patient=…&code=…`.
+**Redirect URI:**
 
-**Security:**
+- The redirect URI is `https://shagunmalhotra.github.io/Smart-App/index.html`, written as `../index.html` relative to the launch page.
+- After authorization, the browser returns there with an authorization code.
+- In a real deployment this URL must exactly match the one registered for the client ID. That way the server never sends an authorization code to a site an attacker controls. The SMART sandbox accepts any redirect URI for testing.
 
-- The access token lives only in the browser tab's session storage.
-- It's cleared on **Sign out** and whenever the app is opened fresh, so the next person on the device can't see the last person's records.
+**Starting authorization with `FHIR.oauth2.authorize()`:**
 
-## FHIR resources used
+- `launch/launch.html` calls `FHIR.oauth2.authorize({ clientId, scope, redirectUri, iss })`.
+- The library does discovery, creates the `state` value and PKCE challenge, saves them in the tab's session storage, and sends the browser to the authorization endpoint.
 
-- **Patient:** name and date of birth.
-- **MedicationRequest:**
-  - status, authoredOn, requester,
-  - `dosageInstruction` (timing, doseAndRate, route, asNeeded, additionalInstruction, patientInstruction),
-  - reasonCode, note,
-  - `dispenseRequest` (refills),
-  - category (to find hospital medicines).
-- **AllergyIntolerance:** substance, reaction and criticality.
-- **Observation:** the most recent weight and height.
-- **Shared document:** the shared summary is built as an [International Patient Summary](https://hl7.org/fhir/uv/ips/)-style FHIR document Bundle with a Composition. It has sections for medicines, allergies, vital signs and corrections reported by the patient. Allergies the patient added are marked as unconfirmed.
+**Completing authorization with `FHIR.oauth2.ready()`:**
 
-## Handling missing or incomplete data
+- The sandbox redirects back to `index.html?code=…&state=…`. `index.html` calls `FHIR.oauth2.ready()`, which:
+  - checks that `state` matches,
+  - sends the authorization code and PKCE verifier to the token endpoint,
+  - receives the access token, patient id and ID token,
+  - returns a ready `client`.
+- MedSync only calls `ready()` when it's returning from authorization. Any other visit shows the welcome screen and clears old session data.
 
-- **No records found:** if a search returns nothing, the app says so plainly. For example: "No current medicines were found from your clinic. This doesn't mean you take none – check with your doctor."
-- **Search failed:** if a search fails, the app says it couldn't load that section, and the rest of the app still works.
-- **Missing details:** if a medicine has no dose or timing, it shows "Ask your pharmacist how to take this" and goes in the "Once today" group. The app doesn't guess.
-- **Missing clinic information:** if the clinic didn't record a reason, notes or refills, those rows are left out of **Learn more** instead of being invented. For example, Miley's metformin record says "twice a day" but has no meal instruction, so MedSync doesn't add "with meals".
-- **Missing vitals:** if there's no Observation, My info shows "No weight on file" or "No height on file", and "Not on file" for a missing date of birth.
-- **Dates:** dates are shown in the patient's local time, so they don't shift by a day.
+**From redirects to FHIR requests:**
 
-## Limitations
+1. `authorize()` redirects the browser to the authorization server.
+2. The server redirects back with a one-time authorization code.
+3. `ready()` exchanges the code for an access token.
+4. `client.patient.read()` and `client.request("MedicationRequest?patient=" + client.patient.id)` send the token as `Authorization: Bearer …` on each FHIR request.
+5. Patient context (`client.patient.id`) makes sure every search is for the signed-in patient only.
 
-- **Simulated setup:** the clinic QR scan and the texted code are simulated for the demo. A real version would need the clinic's system to issue the setup code and send the text message.
-- **Device-only storage:** ticks and corrections are saved only on the patient's device (browser local storage). They aren't sent to the clinic yet.
-- **One FHIR server:** MedSync connects to one clinic at a time. A patient whose doctors use different systems would need to connect each one.
-- **Sandbox data:** the sandbox data is limited. For example, it has no pharmacy dispensing records or clinic notes for the test patient.
-- **Sign-in screens skipped:** the sandbox's own login and approval screens are skipped for the demo. The real authorization code and token exchange still happens.
-- **Third-party sharing services:** SMART Health Links use a public demo service (api.vaxx.link) and viewer (viewer.tcpdev.org). A real version would use the clinic's own link server.
+**Demo-only settings:**
 
-## Future improvements
+- The sandbox launch options skip the sandbox's own login and approval screens, because the clinic QR has already linked the patient. The clinic setup screens and texted code stand in for them.
+- The authorization code and access-token exchange still happens in full.
 
-- Package MedSync as an iOS and Android app, with medicine reminders as phone notifications.
-- Send patient corrections to the clinic securely, for example as a FHIR Task or Communication, instead of saving them on the device.
-- Connect several clinics and pharmacies, and add pharmacy refill status (MedicationDispense).
-- Support clinics without SMART on FHIR, for example by importing a SMART Health Link or an IPS document that the clinic provides.
-- Add caregiver access for family members who help manage medicines.
-- Let the patient choose a shorter or longer sharing time, or cancel a link early.
+## Requirement 4: Accurate and understandable information
+
+**How information is presented:**
+
+- Medicines are grouped by time of day, with plain directions such as "1 tablet, twice a day" and "4 tablets, once a week".
+- The prescription's own timing decides each group.
+- A note under the list says the times are suggestions based on the prescription, and to follow the doctor's or pharmacist's directions.
+- Weekly medicines carry a warning: "NOT every day – check which day with your pharmacist".
+- Medicines given in hospital aren't shown as home medicines.
+- **Learn more** shows only what the clinic recorded. MedSync never adds outside drug information.
+- Large text, high contrast and an adjustable text size make it easier to read.
+
+**Missing or unavailable information:**
+
+- **No records found is not "none":**
+  - For allergies: "No allergy records were found from your clinic. This doesn't mean you have no allergies – tell your doctor about any you have." MedSync never shows "No known allergies".
+  - For medicines: "No current medicines were found from your clinic. This doesn't mean you take none – check with your doctor."
+- **Failed searches:** the app says "We couldn't load your allergies (or medicines) from your clinic", and the rest of the app still works.
+- **No directions:** "Your prescription doesn't say. Ask your pharmacist how to take this." The medicine goes in "Once today – your prescription doesn't say when". The app doesn't guess a time.
+- **Missing clinic details:** if the clinic didn't record a reason, notes or refills, that row is left out of Learn more instead of being made up. For example, Miley's metformin says "twice a day" but has no meal instruction, so MedSync doesn't add "with meals".
+- **Missing vitals or birth date:** "No weight on file", "No height on file", "Not on file".
+
+**Communicating limitations:**
+
+- The app footer says the data comes from the clinic only and may be missing or out of date.
+- Corrections are labelled as waiting for clinic review.
+- Allergies added by the patient are marked unconfirmed when shared.
+
+## Requirement 5: Responsible development
+
+**Synthetic data:**
+
+- All patient data comes from the SMART Health IT R4 sandbox, which contains only synthetic (made-up) patients.
+- The test patient, Miley Reconcyrus, isn't a real person.
+- The clinic name, setup code (MED-4821) and texted code (123456) are demo values.
+
+**Secret protection:**
+
+- **No secrets in the code or video:** the repository contains no passwords, client secrets, API keys or access tokens. MedSync is a public browser client, so it uses PKCE instead of a client secret.
+- **Tokens stay in the browser:** the access token is issued at run time and kept only in the browser tab's session storage. It's never written to the code, the repository or the page.
+  - **Sign out** clears it.
+  - Opening the app fresh also clears it, so the next person on a shared device can't see the last person's data.
+- **Shared summaries are encrypted:** the summary is encrypted in the browser before it's uploaded. The decryption key is only inside the QR link, never sent to the hosting server.
+- **Nothing private in the recording:** the video shows only synthetic data and no tokens.
+
+**Limitations:**
+
+- **Simulated setup:** the clinic QR scan and texted code are simulated. A real version needs the clinic's system to issue setup codes and send texts.
+- **Device-only storage:** ticks and corrections are saved only on the device (browser local storage). They aren't sent to the clinic yet.
+- **One FHIR server:** MedSync connects to one clinic at a time. Doctors on different systems would each need to be connected.
+- **Limited sandbox data:** for example, there are no pharmacy dispensing records and no clinic notes for the test patient.
+- **Dose times are estimates:** dose times are suggestions from the prescription's frequency unless the prescription gives exact times.
+- **Sign-in screens skipped:** the sandbox's own login and approval screens are skipped for the demo.
+- **Link expiry isn't enforced by the server:** sharing uses a public demo link server and viewer. The 30-minute expiry is written into the link and shown in the app, but the demo server doesn't delete the file. A real version would use the clinic's own link server, which would enforce expiry.
+- **Not an app-store app yet:** MedSync is a web app designed for phones, not yet packaged for the app stores.
+
+## Requirement 6: "Kill the Clipboard" feature
+
+**What it shares:**
+
+- The patient's current medicines, allergies, latest weight and height.
+- Any corrections the patient reported, such as a medicine they stopped or an allergy their clinic doesn't have.
+
+**How it works:**
+
+1. On the **Share** tab, the patient taps **Make my QR code**.
+2. `ipsBundle()` builds an International Patient Summary-style FHIR document Bundle with a Composition. It has sections for medicines, allergies, vital signs and patient-reported corrections.
+3. The app creates a random 256-bit key and encrypts the Bundle in the browser (JWE, A256GCM, using the jose library).
+4. The encrypted file is uploaded to the public SMART Health Links demo server (api.vaxx.link). The server only ever holds the encrypted file.
+5. The app builds a SMART Health Link (`shlink:/…`) holding the file's address, the key, a label ("My medicines (MedSync)") and an expiry 30 minutes ahead. It shows this as a QR code with a countdown.
+6. The doctor scans the QR code with any phone camera. It opens the SMART Health Link viewer (viewer.tcpdev.org), which downloads the file, decrypts it in the doctor's browser and shows the patient's medicines and allergies.
+
+**How it reduces repeated data entry:**
+
+- Instead of filling out a medication and allergy form at each new doctor, the patient shows one QR code.
+- The doctor gets the list from the clinic's record, plus the patient's own corrections, without retyping anything.
+- Because it comes from the record, it avoids misremembered names and doses.
+
+**What works now:**
+
+- Making the encrypted summary, hosting it, the QR code, the 30-minute countdown, and opening it in the viewer as the recipient.
+
+**Planned improvements:**
+
+- A clinic-run link server that enforces expiry and lets the patient cancel a link.
+- An optional passcode.
+- Letting the patient choose what to include.
+- Importing the shared list directly into the receiving doctor's EHR.
+
+---
 
 ## Files
 
-- `index.html`: the app (welcome screen, Home, Medicines, My info, Share) and the SMART redirect target.
-- `launch/launch.html`: clinic setup (QR scan, setup code, texted code) and the SMART `authorize()` call.
-- `launch.html`: a direct developer launch.
+- `index.html`: the app (welcome screen, Home, Medicines, My info, Share) and the SMART redirect target. It calls `FHIR.oauth2.ready()`, loads the FHIR data and creates the SMART Health Link.
+- `launch/launch.html`: clinic setup (simulated QR scan, setup code, texted code) and `FHIR.oauth2.authorize()`.
+- `launch.html`: a direct developer launch that skips the clinic setup screens.
 - `health.html`: a static hosting check.
 - `.nojekyll`: tells GitHub Pages to serve the files as they are.
 
@@ -171,7 +292,7 @@ The app uses the [HL7 SMART App Launch](https://hl7.org/fhir/smart-app-launch/ap
 
 - HTML, CSS and JavaScript, with no build step and no backend.
 - Hosted on GitHub Pages.
-- [fhirclient.js](https://github.com/smart-on-fhir/client-js) for SMART on FHIR.
-- jose for encrypting SMART Health Links.
-- qrcodejs for QR codes.
-- SMART Health IT R4 sandbox for the synthetic data.
+- fhirclient.js 3.0.1 (SMART on FHIR).
+- jose 4.15.5 (encryption for SMART Health Links).
+- qrcodejs (QR codes).
+- SMART Health IT R4 sandbox (synthetic data).
