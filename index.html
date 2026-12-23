@@ -804,6 +804,8 @@
       var past = document.getElementById("past-meds");
       cards.textContent = ""; past.textContent = "";
       if (meds === null) { empty.hidden = false; empty.textContent = "We couldn’t load your medicines from your clinic."; return; }
+      // Medicines given in hospital (inpatient, IV or injection) aren't taken at home, so leave them out here.
+      meds = meds.filter(function (m) { return !isHospitalMed(m); });
       var active = meds.filter(isActive);
       var stopped = meds.filter(function (m) { return !isActive(m); });
       empty.hidden = active.length > 0;
@@ -891,6 +893,7 @@
       list.textContent = "";
       var rows = [];
       var cutoff = Date.now() - 90 * 24 * 60 * 60 * 1000;
+      meds = meds && meds.filter(function (m) { return !isHospitalMed(m); });
       (meds || []).forEach(function (m) {
         if (isActive(m) && Date.parse(m.authoredOn) > cutoff) rows.push(["New", medicationName(m) + " · started " + dateOnly(m.authoredOn)]);
       });
