@@ -51,6 +51,19 @@
     .continue-button { width: 100%; min-height: 58px; border: 0; border-radius: 18px; background: #2F4F57; color: #fff; font-weight: 700; font-size: 18px; }
     .continue-button:hover { background: #1F3A41; }
     .continue-button:disabled, .scan-button:disabled { opacity: .6; cursor: default; }
+    .demo-banner { display: flex; gap: .6rem; align-items: flex-start; background: #FCE4D4; color: #7A3410; border-radius: 16px; padding: .8rem 1rem; font-size: 14px; line-height: 1.45; margin-bottom: 1rem; }
+    .demo-banner svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }
+    .clinic-step { background: #fff; border: 1px solid #DCD6BC; border-radius: 24px; padding: 1.4rem; box-shadow: 0 2px 0 #E8E2C8; display: flex; flex-direction: column; gap: .9rem; }
+    .clinic-step[hidden] { display: none; }
+    .clinic-badge { display: flex; align-items: center; gap: .6rem; color: #4E605F; font-size: 14px; font-weight: 700; }
+    .clinic-badge > span:first-child { flex: none; width: 32px; height: 32px; border-radius: 10px; background: #E3EAE8; display: grid; place-items: center; }
+    .clinic-step h2 { margin: 0; font: 600 26px/1.25 "Fraunces", Georgia, serif; }
+    .clinic-step p { margin: 0; color: #4E605F; }
+    .field-label { font-weight: 700; font-size: 15px; color: #1F3439; }
+    .field { display: block; width: 100%; height: 56px; margin-top: .35rem; border-radius: 14px; border: 1.5px solid #DCD6BC; background: #FBF7E8; color: #1F3439; font: 700 20px "Plus Jakarta Sans", sans-serif; letter-spacing: .08em; padding: 0 1rem; }
+    .field[readonly] { background: #F3EEDB; }
+    .field-hint { font-size: 14px; color: #4E605F; }
+    .step-error { color: #7A3410; font-weight: 700; font-size: 15px; min-height: 1.2em; }
     .privacy-note { color: #4E605F; font-size: 14px; margin: .9rem 0 0; text-align: center; }
     #status, #error { color: #2F4F57; font-size: 14px; margin: .8rem 0 0; }
     #error { font-weight: 700; }
@@ -107,8 +120,28 @@
       <div class="found-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3D6B5E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>
       <p class="found-label">Found your clinic</p>
       <h2 id="found-name" class="found-name">SMART Demo Clinic</h2>
-      <p class="found-note">Test data · this code tells MedSync which clinic to connect to</p>
-      <button id="browse" class="continue-button" type="button">Continue to sign in</button>
+      <p class="found-note">Test data · setup code <strong id="found-code">MED-4821</strong></p>
+      <button id="continue-setup" class="continue-button" type="button">Continue</button>
+    </section>
+
+    <section id="activate" class="clinic-step" hidden aria-labelledby="activate-heading">
+      <div class="demo-banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Demo: in real life, this step happens on your clinic's own website, not inside MedSync.</span></div>
+      <div class="clinic-badge"><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F4F57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5L12 3l8 2.5V21"/><path d="M2 21h20M10 21v-5h4v5"/></svg></span><span id="activate-clinic">SMART Demo Clinic</span></div>
+      <h2 id="activate-heading">Activate your account</h2>
+      <p>Your clinic created this account for you when they checked your ID. Your setup code links it to your health record.</p>
+      <label class="field-label" for="setup-code">Setup code<input id="setup-code" class="field" type="text" readonly value="MED-4821"></label>
+      <p>We'll text a sign-in code to the phone number your clinic has on file: <strong style="white-space: nowrap">•••-•••-0187</strong></p>
+      <button id="send-code" class="continue-button" type="button">Text me a sign-in code</button>
+    </section>
+
+    <section id="verify" class="clinic-step" hidden aria-labelledby="verify-heading">
+      <div class="demo-banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Demo: no text is really sent. Use the code <strong>123456</strong>.</span></div>
+      <h2 id="verify-heading">Enter your sign-in code</h2>
+      <p>We sent a 6-digit code to <strong style="white-space: nowrap">•••-•••-0187</strong>.</p>
+      <label class="field-label" for="otp">6-digit code<input id="otp" class="field" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"></label>
+      <p id="otp-error" class="step-error" role="alert"></p>
+      <button id="verify-code" class="continue-button" type="button">Sign in</button>
+      <p class="field-hint">Next, you'll be asked to let MedSync read your medicines.</p>
     </section>
 
     <p id="status" role="status" aria-live="polite"></p>
@@ -123,19 +156,79 @@
     // the demo always connects to the SMART Health IT sandbox.
     var demoClinicQr = {
       name: "SMART Demo Clinic",
+      setupCode: "MED-4821",
       // Base address of the clinic's SMART server (the sandbox's simulator).
-      serverBase: "https://launch.smarthealthit.org/v/r4/sim/"
+      serverBase: "https://launch.smarthealthit.org/v/r4/sim/",
+      // The record the clinic linked this account to. The sandbox has no real
+      // accounts, so the demo finds this synthetic patient by name and date of
+      // birth. In real life the clinic's sign-in server already knows it.
+      linkedPatient: { family: "Reconcyrus", given: "Miley", birthdate: "1948-11-23" }
+    };
+    var DEMO_OTP = "123456";
+
+    var stepTitles = {
+      scanner: ["Scan your clinic's code", "Your clinic's staff will give you this code when they set you up."],
+      found: ["Scan your clinic's code", "Your clinic's staff will give you this code when they set you up."],
+      activate: ["Sign in to your clinic", "This links MedSync to your record at the clinic."],
+      verify: ["Sign in to your clinic", "This links MedSync to your record at the clinic."]
     };
 
-    // "Scanning" just reveals the clinic found in the demo code.
+    function showStep(id) {
+      document.querySelector("main > h1").textContent = stepTitles[id][0];
+      document.querySelector("main > .intro").textContent = stepTitles[id][1];
+      ["scanner", "found", "activate", "verify"].forEach(function (step) {
+        document.getElementById(step).hidden = step !== id;
+      });
+      var heading = document.querySelector("#" + id + " h2, #" + id + " strong, #" + id + " button");
+      if (heading && heading.focus) { heading.setAttribute("tabindex", "-1"); heading.focus(); }
+    }
+
+    // "Scanning" just reveals the clinic and setup code from the demo code.
     document.getElementById("simulate-scan").addEventListener("click", function () {
-      document.getElementById("scanner").hidden = true;
       document.getElementById("found-name").textContent = demoClinicQr.name;
-      document.getElementById("found").hidden = false;
-      document.getElementById("browse").focus();
+      document.getElementById("found-code").textContent = demoClinicQr.setupCode;
+      document.getElementById("activate-clinic").textContent = demoClinicQr.name;
+      document.getElementById("setup-code").value = demoClinicQr.setupCode;
+      showStep("found");
+    });
+    document.getElementById("continue-setup").addEventListener("click", function () { showStep("activate"); });
+    document.getElementById("send-code").addEventListener("click", function () { showStep("verify"); });
+
+    // Simulated one-time code. Nothing is sent or stored; the real sign-in
+    // (authorization code and access token) happens in FHIR.oauth2.authorize below.
+    document.getElementById("verify-code").addEventListener("click", function () {
+      var entered = document.getElementById("otp").value.trim();
+      if (entered !== DEMO_OTP) {
+        document.getElementById("otp-error").textContent = "That code doesn't match. For this demo, use 123456.";
+        return;
+      }
+      document.getElementById("otp-error").textContent = "";
+      document.getElementById("verify-code").disabled = true;
+      findLinkedPatient();
     });
 
-    document.getElementById("browse").addEventListener("click", choosePatient);
+    // Looks up the demo patient's id on the sandbox's open FHIR server.
+    // Falls back to the full patient list if the lookup fails.
+    function findLinkedPatient() {
+      var p = demoClinicQr.linkedPatient;
+      document.getElementById("status").textContent = "Signing in…";
+      fetch("https://r4.smarthealthit.org/Patient?family=" + encodeURIComponent(p.family)
+        + "&birthdate=" + encodeURIComponent(p.birthdate) + "&_count=1")
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (bundle) {
+          var patient = bundle && bundle.entry && bundle.entry[0] && bundle.entry[0].resource;
+          if (patient && patient.id) {
+            authorize(patient.id);
+          } else {
+            document.getElementById("verify-code").disabled = false;
+            choosePatient();
+          }
+        })
+        .catch(function () {
+          document.getElementById("verify-code").disabled = false;
+          choosePatient();
+        });
+    }
 
     // The sandbox login dropdown only lists 10 patients. This opens the full
     // patient browser instead, and sign-in starts only after a person is chosen.
@@ -150,8 +243,7 @@
         return;
       }
 
-      document.getElementById("browse").disabled = true;
-      document.getElementById("status").textContent = "In this demo, the clinic's sign-in page lets you pick a test patient. Pick one, then press its submit button.";
+      document.getElementById("status").textContent = "We couldn't find the demo record, so pick a test patient instead, then press its submit button.";
       showError("");
 
       function onMessage(event) {
@@ -171,7 +263,6 @@
 
         window.removeEventListener("message", onMessage);
         popup.close();
-        document.getElementById("browse").disabled = false;
 
         var patientId = String(event.data.data || "").split(",")[0].trim();
         if (!patientId) {
