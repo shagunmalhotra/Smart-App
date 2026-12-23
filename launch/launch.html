@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MedSync | Choose a patient</title>
+  <title>MedSync | Scan clinic code</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,26 +29,29 @@
     .back-link { width: 44px; height: 44px; min-height: 44px; display: inline-grid; place-items: center; margin: 1.15rem 0 .7rem; border-radius: 50%; background: #fff; border: 1px solid #DCD6BC; color: #2F4F57; }
     .back-link svg { width: 20px; height: 20px; }
     .intro { color: #4E605F; margin: 0 0 1.15rem; }
-    .search-wrap { position: relative; margin: 0 0 1rem; }
-    .search-wrap svg { position: absolute; left: 17px; top: 18px; width: 20px; height: 20px; color: #4E605F; pointer-events: none; }
-    #clinic-search { display: block; width: 100%; height: 56px; border-radius: 16px; border: 1px solid #DCD6BC; background: #fff; color: #1F3439; font: 400 16px "Plus Jakarta Sans", sans-serif; padding: 0 1rem 0 48px; }
-    #clinic-search::placeholder { color: #4E605F; opacity: 1; }
-    .clinic-list { list-style: none; padding: 0; margin: 0; overflow: hidden; background: #fff; border: 1px solid #DCD6BC; border-radius: 24px; box-shadow: 0 2px 0 #E8E2C8; }
-    .clinic-row { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center; gap: .8rem; padding: 1rem; }
-    .clinic-row + .clinic-row { border-top: 1px solid #DCD6BC; }
-    .building-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: #F7E1DA; color: #2F4F57; }
-    .building-icon svg { width: 23px; height: 23px; }
-    .clinic-name { display: block; color: #1F3439; font-weight: 700; line-height: 1.3; }
-    .clinic-note { display: block; color: #4E605F; font-size: 14px; line-height: 1.4; margin-top: .25rem; }
-    .connect-button { min-height: 44px; border: 0; border-radius: 14px; padding: .55rem .9rem; background: #2F4F57; color: #fff; font-weight: 700; }
-    .connect-button:hover { background: #1F3A41; }
-    .coming-soon { color: #4E605F; font-size: 13px; font-weight: 700; white-space: nowrap; }
-    .next-card { margin-top: 1.25rem; padding: 1.2rem; border-radius: 24px; background: #F3EEDB; }
-    .next-card h2 { margin-bottom: .8rem; }
-    .steps { list-style: none; padding: 0; margin: 0; }
-    .steps li { display: grid; grid-template-columns: 30px 1fr; align-items: start; gap: .65rem; margin: .7rem 0; }
-    .step-number { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #2F4F57; color: #fff; font-size: 14px; font-weight: 700; line-height: 1; }
-    .privacy-note { color: #4E605F; font-size: 14px; margin: .9rem 0 0; }
+    .scanner { position: relative; border-radius: 28px; background: #1F3439; color: #fff; padding: 28px 22px 24px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+    .scan-frame { position: relative; width: min(240px, 70vw); aspect-ratio: 1; border-radius: 24px; background: rgba(255,255,255,.06); display: grid; place-items: center; }
+    .scan-frame .corner { position: absolute; width: 48px; height: 48px; border: 0 solid #F0905C; }
+    .scan-frame .tl { top: 0; left: 0; border-top-width: 5px; border-left-width: 5px; border-top-left-radius: 24px; }
+    .scan-frame .tr { top: 0; right: 0; border-top-width: 5px; border-right-width: 5px; border-top-right-radius: 24px; }
+    .scan-frame .bl { bottom: 0; left: 0; border-bottom-width: 5px; border-left-width: 5px; border-bottom-left-radius: 24px; }
+    .scan-frame .br { bottom: 0; right: 0; border-bottom-width: 5px; border-right-width: 5px; border-bottom-right-radius: 24px; }
+    .scan-frame svg { width: 55%; height: 55%; opacity: .35; }
+    .scanner p { margin: 0; color: #D6E0DE; font-size: 16px; }
+    .scanner strong { display: block; font-size: 22px; line-height: 1.3; margin-bottom: .4rem; color: #fff; }
+    .scan-button { width: 100%; min-height: 58px; border: 0; border-radius: 18px; background: #F0905C; color: #1F3439; font-weight: 700; font-size: 18px; }
+    .scan-button:hover { background: #F5A578; }
+    .found-card { background: #fff; border: 1px solid #DCD6BC; border-radius: 24px; padding: 1.4rem; box-shadow: 0 2px 0 #E8E2C8; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .35rem; }
+    .found-card[hidden], .scanner[hidden] { display: none; }
+    .found-check { width: 64px; height: 64px; border-radius: 50%; background: #E3EAE8; display: grid; place-items: center; margin-bottom: .4rem; }
+    .found-check svg { width: 32px; height: 32px; }
+    .found-label { color: #4E605F; font-size: 15px; margin: 0; }
+    .found-name { margin: 0; font: 600 26px/1.25 "Fraunces", Georgia, serif; }
+    .found-note { color: #4E605F; font-size: 14px; margin: .2rem 0 .9rem; }
+    .continue-button { width: 100%; min-height: 58px; border: 0; border-radius: 18px; background: #2F4F57; color: #fff; font-weight: 700; font-size: 18px; }
+    .continue-button:hover { background: #1F3A41; }
+    .continue-button:disabled, .scan-button:disabled { opacity: .6; cursor: default; }
+    .privacy-note { color: #4E605F; font-size: 14px; margin: .9rem 0 0; text-align: center; }
     #status, #error { color: #2F4F57; font-size: 14px; margin: .8rem 0 0; }
     #error { font-weight: 700; }
     #clinic-empty[hidden] { display: none; }
@@ -85,58 +88,51 @@
     <a class="back-link" href="../" aria-label="Back to welcome page">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/><path d="M9 12h11"/></svg>
     </a>
-    <h1>Connect your clinic</h1>
-    <p class="intro">Pick the clinic or hospital where you see a doctor. You can add more later.</p>
-    <label class="search-wrap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-      <input id="clinic-search" type="search" aria-label="Search by clinic name or city" placeholder="Search by clinic name or city" autocomplete="off">
-    </label>
+    <h1>Scan your clinic's code</h1>
+    <p class="intro">Your clinic's staff will give you this code when they set you up.</p>
 
-    <ul id="clinic-list" class="clinic-list" aria-label="Clinics">
-      <li class="clinic-row" data-search="smart demo clinic test data demo">
-        <span class="building-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5L12 3l8 2.5V21"/><path d="M2 21h20M8 8h1m6 0h1M8 12h1m6 0h1M10 21v-5h4v5"/></svg></span>
-        <span><strong class="clinic-name">SMART Demo Clinic</strong><span class="clinic-note">Test data · works in this demo</span></span>
-        <span class="clinic-action"><button id="browse" class="connect-button" type="button">Connect</button></span>
-      </li>
-      <li class="clinic-row" data-search="riverside diabetes clinic toronto on">
-        <span class="building-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5L12 3l8 2.5V21"/><path d="M2 21h20M8 8h1m6 0h1M8 12h1m6 0h1M10 21v-5h4v5"/></svg></span>
-        <span><strong class="clinic-name">Riverside Diabetes Clinic</strong><span class="clinic-note">Toronto, ON</span></span>
-        <span class="clinic-action"><span class="coming-soon">Coming soon</span></span>
-      </li>
-      <li class="clinic-row" data-search="lakeview heart centre toronto on">
-        <span class="building-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5L12 3l8 2.5V21"/><path d="M2 21h20M8 8h1m6 0h1M8 12h1m6 0h1M10 21v-5h4v5"/></svg></span>
-        <span><strong class="clinic-name">Lakeview Heart Centre</strong><span class="clinic-note">Toronto, ON</span></span>
-        <span class="clinic-action"><span class="coming-soon">Coming soon</span></span>
-      </li>
-    </ul>
-    <p id="clinic-empty" hidden>No clinics match your search.</p>
+    <section id="scanner" class="scanner" aria-label="QR code scanner">
+      <div class="scan-frame" aria-hidden="true">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <svg viewBox="0 0 21 21"><path fill="#FFFFFF" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#1F3439" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#FFFFFF" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h2v2H9zM8 4h2v2H8zM11 5h2v3h-2zM9 8h3v2H9zM14 9h2v2h-2zM17 8h3v2h-3zM8 12h2v3H8zM12 12h3v2h-3zM16 13h2v3h-2zM10 16h3v2h-3zM14 17h2v3h-2zM18 18h2v2h-2zM1 9h3v2H1zM4 11h2v2H4z"/></svg>
+      </div>
+      <div>
+        <strong>Point your camera at the code from your clinic</strong>
+        <p>This demo doesn't use your camera. Tap below to pretend you scanned the demo clinic's code.</p>
+      </div>
+      <button id="simulate-scan" class="scan-button" type="button">Simulate scan (demo)</button>
+    </section>
+
+    <section id="found" class="found-card" hidden aria-live="polite">
+      <div class="found-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3D6B5E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></div>
+      <p class="found-label">Found your clinic</p>
+      <h2 id="found-name" class="found-name">SMART Demo Clinic</h2>
+      <p class="found-note">Test data · this code tells MedSync which clinic to connect to</p>
+      <button id="browse" class="continue-button" type="button">Continue to sign in</button>
+    </section>
+
     <p id="status" role="status" aria-live="polite"></p>
     <p id="error" role="alert"></p>
-
-    <section class="next-card" aria-labelledby="next-heading">
-      <h2 id="next-heading">What happens next</h2>
-      <ol class="steps">
-        <li><span class="step-number">1</span><span>You go to your clinic's own page and sign in there.</span></li>
-        <li><span class="step-number">2</span><span>You agree to let MedSync read your medicines.</span></li>
-        <li><span class="step-number">3</span><span>You come straight back here, and your list is ready.</span></li>
-      </ol>
-      <p class="privacy-note">MedSync never sees your password. You can disconnect any time.</p>
-    </section>
+    <p class="privacy-note">You'll sign in on your clinic's own page. MedSync never sees your password.</p>
   </main>
   <script>
     var pickerOrigin = "https://patient-browser.smarthealthit.org";
 
-    // Filters clinic rows by the visible name and city metadata when the search text changes.
-    document.getElementById("clinic-search").addEventListener("input", function (event) {
-      var query = event.target.value.trim().toLowerCase();
-      var rows = Array.prototype.slice.call(document.querySelectorAll(".clinic-row"));
-      var shown = 0;
-      rows.forEach(function (row) {
-        var matches = row.getAttribute("data-search").indexOf(query) !== -1;
-        row.hidden = !matches;
-        if (matches) shown += 1;
-      });
-      document.getElementById("clinic-empty").hidden = shown > 0;
+    // What a clinic's setup QR code would contain. In a real clinic, MedSync
+    // would read these values from the scanned code. Here they are fixed so
+    // the demo always connects to the SMART Health IT sandbox.
+    var demoClinicQr = {
+      name: "SMART Demo Clinic",
+      // Base address of the clinic's SMART server (the sandbox's simulator).
+      serverBase: "https://launch.smarthealthit.org/v/r4/sim/"
+    };
+
+    // "Scanning" just reveals the clinic found in the demo code.
+    document.getElementById("simulate-scan").addEventListener("click", function () {
+      document.getElementById("scanner").hidden = true;
+      document.getElementById("found-name").textContent = demoClinicQr.name;
+      document.getElementById("found").hidden = false;
+      document.getElementById("browse").focus();
     });
 
     document.getElementById("browse").addEventListener("click", choosePatient);
@@ -155,7 +151,7 @@
       }
 
       document.getElementById("browse").disabled = true;
-      document.getElementById("status").textContent = "Pick one patient, then use the browser's submit button.";
+      document.getElementById("status").textContent = "In this demo, the clinic's sign-in page lets you pick a test patient. Pick one, then press its submit button.";
       showError("");
 
       function onMessage(event) {
@@ -212,7 +208,9 @@
         "", "", "", "", "", "", "",
         0, 1, ""
       ];
-      var sandboxIss = "https://launch.smarthealthit.org/v/r4/sim/"
+      // iss = the clinic's FHIR server base URL, taken from the "scanned" code.
+      // The sandbox reads extra launch settings encoded in the URL path.
+      var sandboxIss = demoClinicQr.serverBase
         + btoa(JSON.stringify(launchOptions)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_")
         + "/fhir";
 
