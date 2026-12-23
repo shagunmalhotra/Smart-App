@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MedSync | Scan clinic code</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,0,1;1,9..144,500,0,1&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root { color-scheme: light; --icon-soft: #F7E1DA; --accent-orange: #F0905C; --accent-mustard: #D2BD45; --accent-sage: #8A9E9B; }
     * { box-sizing: border-box; }
@@ -85,10 +82,10 @@
     body { background: linear-gradient(180deg, #F7EFE2 0, #FBF7E8 320px) fixed; }
     .app-header { border-bottom: 0 !important; min-height: 4.8rem; }
     .size-button { min-height: 44px; border-radius: 999px; font-size: 16px; border-width: 1.5px; }
-    main { min-height: calc(100svh - 4.8rem); display: flex; flex-direction: column; justify-content: center; padding-bottom: 2rem; }
-    main > .back-link { position: absolute; top: 5.2rem; }
-    main > h1 { text-align: center; }
-    main > .intro { text-align: center; }
+    main { min-height: calc(100svh - 5.6rem); display: flex; flex-direction: column; padding-bottom: 2rem; } .center { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 3rem; }
+    .top-row { padding-top: .2rem; } .top-row .back-link { margin: 0; }
+    .center > h1 { text-align: center; }
+    .center > .intro { text-align: center; }
     .scanner, .found-card, .clinic-step { border: 0 !important; box-shadow: 0 1px 2px rgba(31,52,57,.06), 0 10px 28px rgba(31,52,57,.1); }
     .scanner { background: radial-gradient(120% 140% at 100% 0%, #3E6A63 0%, #24414A 60%, #1F3439 100%); }
     .scan-button, .continue-button { border-radius: 999px !important; }
@@ -107,14 +104,19 @@
     .brand-sync { color: #F7B48A !important; }
     .size-button { background: rgba(255,255,255,.14) !important; color: #fff !important; border-color: rgba(255,255,255,.35) !important; }
     .back-link { background: rgba(255,255,255,.14) !important; border-color: rgba(255,255,255,.35) !important; color: #fff !important; }
-    main > h1 { color: #fff; }
-    main > .intro { color: #DCE7E4; }
+    .center > h1 { color: #fff; }
+    .center > .intro { color: #DCE7E4; }
     .scanner { background: #1F3439 !important; box-shadow: 0 18px 40px rgba(0,0,0,.25) !important; }
     .found-card, .clinic-step { color: #1F3439; box-shadow: 0 18px 40px rgba(0,0,0,.2) !important; }
     .privacy-note { color: #DCE7E4 !important; }
     .demo-footnote { color: #FCE4D4 !important; }
     #status { color: #fff !important; }
     #error { color: #FCE4D4 !important; }
+
+    /* ---------- System font + header spacing ---------- */
+    body, button, input, h1, h2, .brand-name, .found-name, .field { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; }
+    h1, h2, .found-name { font-weight: 700 !important; letter-spacing: -.02em; }
+    .app-header { padding-top: calc(1rem + env(safe-area-inset-top)); min-height: 5.6rem; }
   </style>
 </head>
 <body>
@@ -135,11 +137,12 @@
     <button id="text-size-toggle" class="size-button" type="button" aria-pressed="false" aria-label="Use larger text">A A</button>
   </header>
   <main>
-    <a class="back-link" href="../" aria-label="Back to welcome page">
+    <div class="top-row"><a class="back-link" href="../" aria-label="Back to welcome page">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/><path d="M9 12h11"/></svg>
-    </a>
+    </a></div>
+    <div class="center">
     <h1>Scan your clinic's code</h1>
-    <p class="intro">Your clinic's staff will give you this code when they set you up.</p>
+    <p class="intro" hidden></p>
 
     <section id="scanner" class="scanner" aria-label="QR code scanner">
       <div class="scan-frame" aria-hidden="true">
@@ -147,8 +150,8 @@
         <svg viewBox="0 0 21 21"><path fill="#FFFFFF" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#1F3439" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#FFFFFF" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h2v2H9zM8 4h2v2H8zM11 5h2v3h-2zM9 8h3v2H9zM14 9h2v2h-2zM17 8h3v2h-3zM8 12h2v3H8zM12 12h3v2h-3zM16 13h2v3h-2zM10 16h3v2h-3zM14 17h2v3h-2zM18 18h2v2h-2zM1 9h3v2H1zM4 11h2v2H4z"/></svg>
       </div>
       <div>
-        <strong>Point your camera at the code from your clinic</strong>
-        <p>This demo doesn't use your camera. Tap below to pretend you scanned the demo clinic's code.</p>
+        <strong>Hold your phone over the code your clinic gave you</strong>
+        <p>Demo: no camera needed. Tap below to pretend you scanned it.</p>
       </div>
       <button id="simulate-scan" class="scan-button" type="button">Simulate scan (demo)</button>
     </section>
@@ -190,6 +193,7 @@
     <p id="status" role="status" aria-live="polite"></p>
     <p id="error" role="alert"></p>
     <p class="privacy-note">You'll sign in on your clinic's own page. MedSync never sees your password.</p>
+    </div>
   </main>
   <script>
     var pickerOrigin = "https://patient-browser.smarthealthit.org";
@@ -210,15 +214,15 @@
     var DEMO_OTP = "123456";
 
     var stepTitles = {
-      scanner: ["Scan your clinic's code", "Your clinic's staff will give you this code when they set you up."],
-      found: ["We found your clinic", ""],
+      scanner: ["Scan your clinic's code", ""],
+      found: ["We found your clinic!", ""],
       activate: ["Sign in to your clinic", ""],
       verify: ["Sign in to your clinic", ""]
     };
 
     function showStep(id) {
-      document.querySelector("main > h1").textContent = stepTitles[id][0];
-      var intro = document.querySelector("main > .intro");
+      document.querySelector(".center > h1").textContent = stepTitles[id][0];
+      var intro = document.querySelector(".center > .intro");
       intro.textContent = stepTitles[id][1];
       intro.hidden = !stepTitles[id][1];
       document.getElementById("demo-footnote").hidden = !(id === "activate" || id === "verify");
