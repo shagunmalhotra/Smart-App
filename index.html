@@ -53,6 +53,7 @@
     .qr-start { min-height: 64px; width: min(400px, 100%); border: 0; border-radius: 18px; padding: .9rem 1.1rem; display: inline-flex; justify-content: center; align-items: center; gap: .75rem; background: #2F4F57; color: #fff; font-weight: 700; }
     .qr-start:hover { background: #1F3A41; border-color: #1F3A41; }
     .qr-start svg { flex: none; }
+    a.qr-start, a.qr-start:hover { color: #fff; text-decoration: none; box-sizing: border-box; }
     .setup-hint, .welcome-footer { color: #4E605F; font-size: 15px; margin: 0; text-align: center; }
     .portal-link { display: inline-block; margin-top: .35rem; }
     .welcome-footer { margin-top: 1.2rem; }
@@ -142,23 +143,17 @@
         <p class="welcome-sentence">Your clinic sets you up in a minute. Then share one up-to-date list with every doctor you see.</p>
       </div>
       <div class="welcome-actions">
-        <button id="setup-message-open" class="qr-start" type="button">
+        <a id="setup-message-open" class="qr-start" href="./launch/launch.html">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
             <path d="M14 14h3v3h-3zM20 14v2M17 20h4M20 18v3"/>
           </svg>
           <span>Scan my clinic's QR code</span>
-        </button>
+        </a>
         <p class="setup-hint">Your clinic will give you this code when they set you up.</p>
-        <a class="portal-link" href="./launch/launch.html">Connect a patient portal instead</a>
       </div>
       <footer class="welcome-footer">Demo with test data · Not medical advice<a href="./health.html">System status</a></footer>
     </section>
-    <dialog id="setup-dialog" aria-labelledby="setup-dialog-heading">
-      <h2 id="setup-dialog-heading">Clinic setup</h2>
-      <p>Coming soon: ask your clinic's staff for a MedSync setup code. For this demo, use 'Connect a patient portal instead'.</p>
-      <button id="setup-message-close" class="primary-button" type="button">Close</button>
-    </dialog>
 
     <section id="record" hidden>
       <section id="home-panel" class="tab-panel" aria-labelledby="greeting">
@@ -250,12 +245,6 @@
       try { localStorage.setItem("medsync-large-text", String(enabled)); } catch (error) {}
     });
 
-    document.getElementById("setup-message-open").addEventListener("click", function () {
-      document.getElementById("setup-dialog").showModal();
-    });
-    document.getElementById("setup-message-close").addEventListener("click", function () {
-      document.getElementById("setup-dialog").close();
-    });
 
     document.querySelectorAll(".tab-button").forEach(function (button) {
       button.addEventListener("click", function () { showTab(button.getAttribute("data-tab")); });
