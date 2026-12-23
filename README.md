@@ -27,7 +27,8 @@ Use a private or incognito window. A phone works best, or a desktop browser narr
 2. Tap **Simulate scan (demo)**. The app shows **"We found your clinic!"** Tap **Continue**.
 3. The setup code **MED-4821** is already filled in from the scanned QR code. Tap **Text me a code**.
 4. Enter the demo one-time code **123456** and tap **Sign in**.
-5. The browser goes to the sandbox's authorization server, which approves the request and sends you back to MedSync.
+5. The **Before you connect** screen explains, in plain words, what MedSync will ask the clinic to see and why. Tap **Continue to my clinic**.
+6. The browser goes to the sandbox's authorization server. The **Authorize App Launch** screen lists the permissions MedSync is asking for. Tap **Approve**, and the sandbox sends you back to MedSync.
 
 **What a successful launch shows:**
 
@@ -184,10 +185,12 @@ MedSync only reads, so it asks for no write scopes.
 4. `client.patient.read()` and `client.request("MedicationRequest?patient=" + client.patient.id)` send the token as `Authorization: Bearer …` on each FHIR request.
 5. Patient context (`client.patient.id`) makes sure every search is for the signed-in patient only.
 
-**Demo-only settings:**
+**Approval screen and demo-only settings:**
 
-- The sandbox launch options skip the sandbox's own login and approval screens, because the clinic QR has already linked the patient. The clinic setup screens and texted code stand in for them.
-- The authorization code and access-token exchange still happens in full.
+- Before sign-in, MedSync's **Before you connect** screen lists each permission in plain words with a short reason. For example, "Your allergies – so any doctor you share with knows what to avoid". It also says MedSync can only read, not change, the record. This matches the scopes requested in `authorize()`.
+- During sign-in, the sandbox shows its **Authorize App Launch** screen listing the requested permissions. The patient taps **Approve** (or **Deny**).
+- The sandbox's patient-picker login is skipped, because the clinic QR has already linked the patient (Miley). The clinic setup screens and texted code stand in for it.
+- The authorization code and access-token exchange happens in full.
 
 ## Requirement 4: Accurate and understandable information
 
@@ -241,7 +244,7 @@ MedSync only reads, so it asks for no write scopes.
 - **One FHIR server:** MedSync connects to one clinic at a time. Doctors on different systems would each need to be connected.
 - **Limited sandbox data:** for example, there are no pharmacy dispensing records and no clinic notes for the test patient.
 - **Dose times are estimates:** dose times are suggestions from the prescription's frequency unless the prescription gives exact times.
-- **Sign-in screens skipped:** the sandbox's own login and approval screens are skipped for the demo.
+- **Sandbox login skipped:** the sandbox's own patient login is skipped for the demo because the patient is linked by the clinic QR. A real clinic would use its own patient login.
 - **Link expiry isn't enforced by the server:** sharing uses a public demo link server and viewer. The 30-minute expiry is written into the link and shown in the app, but the demo server doesn't delete the file. A real version would use the clinic's own link server, which would enforce expiry.
 - **Not an app-store app yet:** MedSync is a web app designed for phones, not yet packaged for the app stores.
 
