@@ -275,9 +275,43 @@
     .doc-text strong { font: 600 21px/1.25 "Fraunces", Georgia, serif; }
     .doc-text > span { color: #4E605F; font-size: 15px; }
     .doc-text .doc-cta { align-self: flex-start; margin-top: .5rem; padding: .4rem .9rem; border-radius: 999px; background: #2F4F57; color: #fff; font-weight: 700; font-size: 14px; }
+
+    /* ---------- Bold theme: full-colour welcome, teal header band in the app ---------- */
+    body.welcome-mode { background: radial-gradient(140% 90% at 100% 0%, #4C7A6E 0%, #2F4F57 45%, #24414A 100%) fixed; color: #fff; overflow-x: hidden; }
+    body.welcome-mode::before, body.welcome-mode::after { content: ""; position: fixed; z-index: -1; border-radius: 50%; background: rgba(255,255,255,.06); }
+    body.welcome-mode::before { width: 420px; height: 420px; right: -160px; top: -120px; }
+    body.welcome-mode::after { width: 300px; height: 300px; left: -140px; bottom: -80px; }
+    body.welcome-mode .logo-square, body.app-mode .logo-square { background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
+    body.welcome-mode .brand-med, body.app-mode .brand-med { color: #fff; }
+    body.welcome-mode .brand-sync, body.app-mode .brand-sync { color: #F7B48A; }
+    body.welcome-mode .text-size-button, body.app-mode .text-size-button { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.35); }
+    body.welcome-mode .welcome-art { background: rgba(255,255,255,.95); border-radius: 50%; width: min(250px, 66vw); aspect-ratio: 1; display: grid; place-items: center; padding: 18px; box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+    body.welcome-mode .welcome-art .illo circle:first-child { fill: #FBF7E8; }
+    body.welcome-mode .welcome-title { color: #fff; }
+    body.welcome-mode .welcome-title em { color: #F7B48A; }
+    body.welcome-mode .welcome-sentence, body.welcome-mode .setup-hint, body.welcome-mode .welcome-footer { color: #DCE7E4; }
+    body.welcome-mode .welcome-footer a { color: #fff; }
+    body.welcome-mode .qr-start { background: #fff !important; color: #2F4F57 !important; box-shadow: 0 12px 28px rgba(0,0,0,.2); }
+    body.welcome-mode a.qr-start, body.welcome-mode a.qr-start:hover { color: #2F4F57; }
+    body.app-mode::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 300px; border-radius: 0 0 40px 40px;
+      background: radial-gradient(140% 120% at 100% 0%, #4C7A6E 0%, #2F4F57 55%, #24414A 100%); }
+    body.app-mode::after { content: ""; position: absolute; z-index: -1; width: 260px; height: 260px; right: -90px; top: -90px; border-radius: 50%; background: rgba(255,255,255,.06); }
+    body.app-mode { background: #FBF7E8; }
+    body.app-mode .hello h2, body.app-mode .panel-title { color: #fff; }
+    body.app-mode .hello-sub { margin: .1rem 0 .6rem; color: #DCE7E4; font-size: 17px; }
+    body.app-mode .date-chip { background: rgba(255,255,255,.16); color: #fff; box-shadow: none; }
+    .connected-chip { display: inline-flex; align-items: center; margin: 0; padding: .3rem .8rem; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font-size: 14px; font-weight: 700; }
+    .connected-chip .dot { background: #8FD3B5; box-shadow: 0 0 0 4px rgba(143,211,181,.25); }
+    body.app-mode #meds-panel > .secondary-text, body.app-mode #info-panel > .secondary-text { color: #DCE7E4; }
+    body.app-mode #meds-panel > .secondary-text strong, body.app-mode #info-panel > .secondary-text strong { color: #fff; }
+    body.app-mode .hero { background: #fff; color: #1F3439; box-shadow: 0 2px 4px rgba(31,52,57,.06), 0 14px 32px rgba(31,52,57,.14); }
+    body.app-mode .hero h2 { color: #1F3439; }
+    body.app-mode .hero p, body.app-mode .ring-label span { color: #4E605F; }
+    body.app-mode .ring-bg { stroke: #EEF2F1; }
+    body.app-mode .ring-label strong { color: #2F4F57; }
   </style>
 </head>
-<body>
+<body class="welcome-mode">
   <header class="app-header">
     <div class="brand" aria-label="MedSync">
       <div class="logo-square">
@@ -336,7 +370,8 @@
         <div class="hello">
           <p id="today-date" class="date-chip"></p>
           <h2 id="greeting">Good day</h2>
-          <p id="connected" class="secondary-text"><span class="dot" aria-hidden="true"></span>Connected to SMART Demo Clinic</p>
+          <p class="hello-sub">Let’s keep your medicines on track.</p>
+          <p id="connected" class="connected-chip"><span class="dot" aria-hidden="true"></span>Connected to SMART Demo Clinic</p>
         </div>
         <section class="hero" aria-labelledby="todays-medicines-heading">
           <div class="ring" aria-hidden="true">
@@ -553,6 +588,8 @@
 
     function showData(data) {
       document.getElementById("signed-out").hidden = true;
+      document.body.classList.remove("welcome-mode");
+      document.body.classList.add("app-mode");
       document.getElementById("record").hidden = false;
       document.getElementById("bottom-nav").hidden = false;
       showTab("home");
