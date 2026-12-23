@@ -3,15 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign in | SMART Patient App</title>
+  <title>MedSync | Sign in</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,0,1;1,9..144,500,0,1&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 44rem; min-height: 100vh; padding: 0 1rem 2rem; background: #FBF7E8; color: #1F3439; font: 18px/1.6 "Plus Jakarta Sans", sans-serif; }
+    .app-header { min-height: 5.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; }
+    .logo-square { width: 38px; height: 38px; border-radius: 12px; background: #2F4F57; display: grid; place-items: center; flex: none; }
+    .brand-name { display: inline-flex; gap: 0; margin: 0; padding: 0 .16rem; border-radius: 8px; background: #fff; font: 700 26px/1.25 "Plus Jakarta Sans", sans-serif; white-space: nowrap; }
+    .brand-med { color: #1F3439; }
+    .brand-sync { color: #C2562A; }
+    h1 { font: 600 32px/1.25 "Fraunces", Georgia, serif; }
+    .card { background: #fff; border: 1px solid #DCD6BC; border-radius: 24px; padding: clamp(1.1rem, 4vw, 1.6rem); box-shadow: 0 2px 0 #E8E2C8; }
+    button { font: inherit; min-height: 56px; border-radius: 16px; padding: .75rem 1rem; cursor: pointer; }
+    .size-button { background: #fff; color: #4E605F; border: 2px solid #DCD6BC; font-weight: 700; }
+    a { color: #2F4F57; font-weight: 700; }
+    a:hover { color: #1F3A41; }
+    .error { color: #2F4F57; }
+    body.large-text { font-size: 21px; }
+    body.large-text h1 { font-size: 36px; }
+  </style>
 </head>
 <body>
-  <main>
+  <header class="app-header">
+    <div class="brand" aria-label="MedSync">
+      <div class="logo-square">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="MedSync logo" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.3 9.2A8 8 0 0 1 17.6 5.4"/>
+          <path d="M17.9 2.6v3.1h-3.1"/>
+          <path d="M19.7 14.8A8 8 0 0 1 6.4 18.6"/>
+          <path d="M6.1 21.4v-3.1h3.1"/>
+          <g transform="rotate(-45 12 12)">
+            <rect x="7.4" y="9.5" width="9.2" height="5" rx="2.5" fill="#FFFFFF" stroke="none"/>
+            <path d="M12 9.5h2.1a2.5 2.5 0 0 1 0 5H12z"/>
+          </g>
+        </svg>
+      </div>
+      <div class="brand-name" aria-label="MedSync"><span class="brand-med">Med</span><span class="brand-sync">Sync</span></div>
+    </div>
+    <button id="text-size-toggle" class="size-button" type="button" aria-pressed="false" aria-label="Use larger text">A A</button>
+  </header>
+  <main class="card">
     <h1>Starting patient sign-in…</h1>
     <p>You are leaving this page for the SMART sandbox. Sign in there as the patient, then the sandbox sends you back here.</p>
-    <p id="error"></p>
+    <p id="error" class="error"></p>
   </main>
+  <script>
+    // Restores and saves the larger text choice without failing when storage is unavailable.
+    (function () {
+      var button = document.getElementById("text-size-toggle");
+      var enabled = false;
+      try { enabled = localStorage.getItem("medsync-large-text") === "true"; } catch (error) {}
+      document.body.classList.toggle("large-text", enabled);
+      button.setAttribute("aria-pressed", String(enabled));
+      button.addEventListener("click", function () {
+        enabled = !enabled;
+        document.body.classList.toggle("large-text", enabled);
+        button.setAttribute("aria-pressed", String(enabled));
+        try { localStorage.setItem("medsync-large-text", String(enabled)); } catch (error) {}
+      });
+    })();
+  </script>
   <script>
     // Patient standalone against the SMART Health IT R4 sandbox.
     // The sandbox reads the "/sim/..." segment and shows a patient login
