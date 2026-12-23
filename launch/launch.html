@@ -162,7 +162,7 @@
       // The record the clinic linked this account to. The sandbox has no real
       // accounts, so the demo finds this synthetic patient by name and date of
       // birth. In real life the clinic's sign-in server already knows it.
-      linkedPatient: { family: "Reconcyrus", given: "Miley", birthdate: "1948-11-23" }
+      linkedPatient: { id: "brownbag-recon-miley", family: "Reconcyrus", birthdate: "1948-11-23" }
     };
     var DEMO_OTP = "123456";
 
@@ -211,6 +211,12 @@
     // Falls back to the full patient list if the lookup fails.
     function findLinkedPatient() {
       var p = demoClinicQr.linkedPatient;
+      // The clinic code names the linked record directly, so no search is needed.
+      if (p.id) {
+        document.getElementById("status").textContent = "Signing in…";
+        authorize(p.id);
+        return;
+      }
       document.getElementById("status").textContent = "Signing in…";
       fetch("https://r4.smarthealthit.org/Patient?family=" + encodeURIComponent(p.family)
         + "&birthdate=" + encodeURIComponent(p.birthdate) + "&_count=1")
