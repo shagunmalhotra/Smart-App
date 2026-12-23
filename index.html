@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My summary | SMART Patient App</title>
+  <title>My patient record | SMART Patient App</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 40rem; line-height: 1.45; padding: 0 1rem; }
+    body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 58rem; line-height: 1.55; padding: 1.5rem 1rem 3rem; color: #18212f; background: #f5f7fa; }\n    main { background: #fff; border: 1px solid #d6dce5; border-radius: 1rem; padding: clamp(1rem, 4vw, 2rem); }\n    h1 { font-size: clamp(1.7rem, 5vw, 2.25rem); margin-top: 0; }\n    h2 { font-size: 1.15rem; margin: 1.5rem 0 0.6rem; }\n    #identity { font-size: 1.08rem; }\n    .measurements { margin: 0; border-top: 1px solid #d6dce5; }\n    .measurement { display: grid; grid-template-columns: minmax(8rem, 1fr) 2fr; gap: 0.75rem; padding: 0.9rem 0; border-bottom: 1px solid #d6dce5; }\n    .measurement dt { font-weight: 700; }\n    .measurement dd { margin: 0; }\n    @media (max-width: 32rem) { .measurement { grid-template-columns: 1fr; gap: 0.2rem; } }
     section { margin-top: 1.5rem; }
     h2 { font-size: 1.1rem; margin-bottom: 0.3rem; }
     ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
@@ -20,7 +20,7 @@
 </head>
 <body>
   <main>
-    <h1>My summary</h1>
+    <h1>My patient record</h1>
 
     <section id="signed-out">
       <p>Sign in as the patient. This app builds an International Patient Summary from your sandbox record, then a SMART Health Link you can scan.</p>
@@ -62,7 +62,7 @@
   <script>
     var params = new URLSearchParams(location.search);
     var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
-    var summary = null;
+    var summary = null;\n    var observationReadError = false;
 
     FHIR.oauth2.ready()
       .then(loadSummary)
@@ -107,7 +107,7 @@
       });
     }
 
-    function search(client, type, patientId) {
+    // Requests only the listed patient observations, reads the returned Bundle entries, and reports failure separately so identity can still display.\n    function searchRequestedObservations(client, patientId) {\n      var codes = ["8302-2", "85354-9", "8480-6", "8462-4", "2085-9", "13457-7"];\n      var query = "Observation?patient=" + encodeURIComponent(patientId) + "&code=" + codes.join(",") + "&_count=100";\n      return client.request(query).then(function (bundle) {\n        return { items: ((bundle && bundle.entry) || []).map(function (entry) { return entry.resource; }).filter(Boolean), failed: false };\n      }).catch(function () { return { items: [], failed: true }; });\n    }\n\n    function search(client, type, patientId) {
       return client.request(type + "?patient=" + encodeURIComponent(patientId) + "&_count=20")
         .then(function (bundle) {
           return ((bundle && bundle.entry) || []).map(function (entry) { return entry.resource; }).filter(Boolean);
@@ -129,10 +129,10 @@
       fillList("allergies", data.allergies, function (item) { return codeText(item.code); });
       fillList("medications", data.medications, medicationName);
       fillList("immunizations", data.immunizations, function (item) { return codeText(item.vaccineCode); });
-      fillList("results", data.results, resultLine);
+      fillList("results", data.results, resultLine);\n      showRequestedObservations(data.requestedObservations, data.observationReadError);
     }
 
-    function fillList(id, items, label) {
+    // Selects the newest matching observation by effectiveDateTime or issued, reads valueQuantity and units, and shows four labeled rows.\n    function showRequestedObservations(items, failed) {\n      var config = {\n        height: { code: "8302-2", node: "height-result" },\n        hdl: { code: "2085-9", node: "hdl-result" },\n        ldl: { code: "13457-7", node: "ldl-result" }\n      };\n      var any = (items || []).length > 0;\n      Object.keys(config).forEach(function (key) {\n        var observation = newestObservation(items || [], config[key].code);\n        document.getElementById(config[key].node).textContent = observation ? quantityText(observation.valueQuantity, observation) : "Not recorded";\n      });\n      var pressurePanel = newestObservation(items || [], "85354-9");\n      var systolic = pressurePanel && newestComponent(pressurePanel, "8480-6");\n      var diastolic = pressurePanel && newestComponent(pressurePanel, "8462-4");\n      if (!pressurePanel) {\n        systolic = newestObservation(items || [], "8480-6");\n        diastolic = newestObservation(items || [], "8462-4");\n      }\n      var pressureNode = document.getElementById("blood-pressure-result");\n      if (systolic && diastolic && systolic.valueQuantity && systolic.valueQuantity.value != null && diastolic.valueQuantity && diastolic.valueQuantity.value != null) {\n        var pressureUnit = systolic.valueQuantity.unit || diastolic.valueQuantity.unit || "";\n        pressureNode.textContent = systolic.valueQuantity.value + "/" + diastolic.valueQuantity.value + (pressureUnit ? " " + pressureUnit : "") + resultDate(pressurePanel || systolic);\n      } else { pressureNode.textContent = "Not recorded"; }\n      var status = document.getElementById("observation-status");\n      if (failed) status.textContent = "Recent results could not be loaded. Patient identity and the rest of the record are still available.";\n      else if (!any) status.textContent = "The sandbox patient has no matching observations.";\n      else status.textContent = "Most recent available values are shown.";\n    }\n\n    // Finds the newest resource carrying the requested LOINC code using effectiveDateTime or issued.\n    function newestObservation(items, code) {\n      return (items || []).filter(function (item) { return observationHasCode(item, code); }).sort(function (a, b) { return observationTime(b) - observationTime(a); })[0] || null;\n    }\n\n    // Reads a blood pressure component by its LOINC code from the panel.\n    function newestComponent(panel, code) {\n      return panel && Array.isArray(panel.component) ? panel.component.filter(function (item) { return observationHasCode(item, code); })[0] || null : null;\n    }\n\n    // Checks the Observation code or a component code for the requested LOINC value.\n    function observationHasCode(resource, code) {\n      var codes = [];\n      if (resource && resource.code && Array.isArray(resource.code.coding)) codes = codes.concat(resource.code.coding);\n      (resource && Array.isArray(resource.component) ? resource.component : []).forEach(function (component) {\n        if (component.code && Array.isArray(component.code.coding)) codes = codes.concat(component.code.coding);\n      });\n      return codes.some(function (coding) { return coding.code === code; });\n    }\n\n    // Reads the observation date and uses issued when effectiveDateTime is absent.\n    function observationTime(resource) {\n      var value = resource && resource.effectiveDateTime || resource && resource.issued;\n      var time = value ? Date.parse(value) : 0;\n      return isNaN(time) ? 0 : time;\n    }\n\n    // Formats a valueQuantity number and unit, then appends the available result date.\n    function quantityText(quantity, resource) {\n      if (!quantity || quantity.value == null) return "Not recorded";\n      return quantity.value + (quantity.unit ? " " + quantity.unit : "") + resultDate(resource);\n    }\n\n    // Reads effectiveDateTime or issued and displays a date when either is available.\n    function resultDate(resource) {\n      var value = resource && resource.effectiveDateTime || resource && resource.issued;\n      if (!value) return "";\n      var date = new Date(value);\n      return isNaN(date.getTime()) ? "" : " · " + date.toLocaleDateString();\n    }\n\n    function fillList(id, items, label) {
       var list = document.getElementById(id);
       list.textContent = "";
       if (!items.length) {
