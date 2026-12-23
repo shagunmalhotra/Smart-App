@@ -27,13 +27,13 @@ Use a private or incognito window. A phone works best, or a desktop browser narr
 2. Tap **Simulate scan (demo)**. The app shows **"We found your clinic!"** Tap **Continue**.
 3. The setup code **MED-4821** is already filled in from the scanned QR code. Tap **Text me a code**.
 4. Enter the demo one-time code **123456** and tap **Sign in**.
-5. The **Before you connect** screen explains, in plain words, what MedSync will ask the clinic to see and why. Tap **Continue to my clinic**.
+5. The **Before You Connect** screen explains, in plain words, what MedSync will ask the clinic to see and why. Tap **Continue to my clinic**.
 6. The browser goes to the sandbox's authorization server. The **Authorize App Launch** screen lists the permissions MedSync is asking for. Tap **Approve**, and the sandbox sends you back to MedSync.
 
 **What a successful launch shows:**
 
 - The Home screen says **"Good morning/afternoon/evening, Miley"** and "Connected to SMART Demo Clinic".
-- **To take today** lists metformin (Morning and Evening), sertraline, lisinopril and atorvastatin (Once today), and methotrexate (Once a week).
+- **To Take Today** lists metformin (Morning and Evening), sertraline, lisinopril and atorvastatin (Once Today), and methotrexate (Once a Week).
 - The progress ring shows **0/5 doses**.
 
 **To try sharing (Requirement 6):**
@@ -60,12 +60,12 @@ Use a private or incognito window. A phone works best, or a desktop browser narr
 **What the user can do:**
 
 - **Set up with their clinic:** connect by scanning a QR code from their clinic plus a texted code (simulated in this demo), followed by a real SMART sign-in.
-- **Home:** see today's medicines grouped by time of day (Morning, Midday, Evening, Bedtime, Once today, Only when needed, Once a week) and tick each dose after taking it. See a notice when a medicine was recently started or stopped.
+- **Home:** see today's medicines grouped by time of day (Morning, Midday, Evening, Bedtime, Once Today, Only When Needed, Once a Week) and tick each dose after taking it. See a notice when a medicine was recently started or stopped.
 - **Medicines:**
   - Read how to take each medicine in plain words, for example "1 tablet, twice a day".
   - Open **Learn more** for the clinic's own information: what it's for, who prescribed it, refills and clinic notes.
   - Report a problem with **Something wrong?**
-- **My info:** check name, date of birth, weight, height and allergies, and use **Fix it** or **Add allergy** to send corrections for the clinic to review.
+- **My Info:** check name, date of birth, weight, height and allergies, and use **Fix it** or **Add allergy** to send corrections for the clinic to review.
 - **Share:** make a QR code (a SMART Health Link) that another doctor can scan to see the current list. It expires after 30 minutes.
 
 **Designed as a phone app:**
@@ -97,7 +97,7 @@ Use a private or incognito window. A phone works best, or a desktop browser narr
 
 **Resources and requests:** all requests are reads for the patient in context. They're made in `loadData()` in `index.html` through the authorized client.
 
-- **Patient** with `client.patient.read()` gives name and date of birth, for the greeting and My info.
+- **Patient** with `client.patient.read()` gives name and date of birth, for the greeting and My Info.
 - **MedicationRequest** with `MedicationRequest?patient={id}` gives the medicine list. The app uses:
   - `status` and `authoredOn` for current, new and stopped medicines,
   - `medicationCodeableConcept` for the name,
@@ -117,7 +117,7 @@ Use a private or incognito window. A phone works best, or a desktop browser narr
 
 - **Home and Medicines:** `renderToday()` groups active MedicationRequests into time-of-day sections using `slotsFor()`. `howToTake()` turns the dosage into plain words, and `renderMedicines()` builds the medicine cards.
 - **Changes notice:** `renderChanges()` compares `status` and `authoredOn` to show new (last 90 days) and stopped medicines.
-- **My info:** `renderAbout()` and `renderAllergies()` fill My info.
+- **My Info:** `renderAbout()` and `renderAllergies()` fill My Info.
 - **Sharing:** `ipsBundle()` puts the same resources into an International Patient Summary-style FHIR document Bundle for sharing (see Requirement 6).
 
 ## Requirement 3: SMART workflow and settings
@@ -187,7 +187,7 @@ MedSync only reads, so it asks for no write scopes.
 
 **Approval screen and demo-only settings:**
 
-- Before sign-in, MedSync's **Before you connect** screen lists each permission in plain words with a short reason. For example, "Your allergies – so any doctor you share with knows what to avoid". It also says MedSync can only read, not change, the record. This matches the scopes requested in `authorize()`.
+- Before sign-in, MedSync's **Before You Connect** screen lists each permission in plain words with a short reason. For example, "Your allergies – so any doctor you share with knows what to avoid". It also says MedSync can only read, not change, the record. This matches the scopes requested in `authorize()`.
 - During sign-in, the sandbox shows its **Authorize App Launch** screen listing the requested permissions. The patient taps **Approve** (or **Deny**).
 - The sandbox's patient-picker login is skipped, because the clinic QR has already linked the patient (Miley). The clinic setup screens and texted code stand in for it.
 - The authorization code and access-token exchange happens in full.
@@ -210,7 +210,7 @@ MedSync only reads, so it asks for no write scopes.
   - For allergies: "No allergy records were found from your clinic. This doesn't mean you have no allergies – tell your doctor about any you have." MedSync never shows "No known allergies".
   - For medicines: "No current medicines were found from your clinic. This doesn't mean you take none – check with your doctor."
 - **Failed searches:** the app says "We couldn't load your allergies (or medicines) from your clinic", and the rest of the app still works.
-- **No directions:** "Your prescription doesn't say. Ask your pharmacist how to take this." The medicine goes in "Once today – your prescription doesn't say when". The app doesn't guess a time.
+- **No directions:** "Your prescription doesn't say. Ask your pharmacist how to take this." The medicine goes in "Once Today – your prescription doesn't say when". The app doesn't guess a time.
 - **Missing clinic details:** if the clinic didn't record a reason, notes or refills, that row is left out of Learn more instead of being made up. For example, Miley's metformin says "twice a day" but has no meal instruction, so MedSync doesn't add "with meals".
 - **Missing vitals or birth date:** "No weight on file", "No height on file", "Not on file".
 
@@ -261,7 +261,7 @@ MedSync only reads, so it asks for no write scopes.
 2. `ipsBundle()` builds an International Patient Summary-style FHIR document Bundle with a Composition. It has sections for medicines, allergies, vital signs and patient-reported corrections.
 3. The app creates a random 256-bit key and encrypts the Bundle in the browser (JWE, A256GCM, using the jose library).
 4. The encrypted file is uploaded to the public SMART Health Links demo server (api.vaxx.link). The server only ever holds the encrypted file.
-5. The app builds a SMART Health Link (`shlink:/…`) holding the file's address, the key, a label ("My medicines (MedSync)") and an expiry 30 minutes ahead. It shows this as a QR code with a countdown.
+5. The app builds a SMART Health Link (`shlink:/…`) holding the file's address, the key, a label ("My Medicines (MedSync)") and an expiry 30 minutes ahead. It shows this as a QR code with a countdown.
 6. The doctor scans the QR code with any phone camera. It opens the SMART Health Link viewer (viewer.tcpdev.org), which downloads the file, decrypts it in the doctor's browser and shows the patient's medicines and allergies.
 
 **How it reduces repeated data entry:**
@@ -285,7 +285,7 @@ MedSync only reads, so it asks for no write scopes.
 
 ## Files
 
-- `index.html`: the app (welcome screen, Home, Medicines, My info, Share) and the SMART redirect target. It calls `FHIR.oauth2.ready()`, loads the FHIR data and creates the SMART Health Link.
+- `index.html`: the app (welcome screen, Home, Medicines, My Info, Share) and the SMART redirect target. It calls `FHIR.oauth2.ready()`, loads the FHIR data and creates the SMART Health Link.
 - `launch/launch.html`: clinic setup (simulated QR scan, setup code, texted code) and `FHIR.oauth2.authorize()`.
 - `launch.html`: a direct developer launch that skips the clinic setup screens.
 - `health.html`: a static hosting check.
