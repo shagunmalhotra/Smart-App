@@ -67,7 +67,7 @@
     body.large-text h1 { font-size: 36px; }
     body.large-text h2 { font-size: 31px; }
     body.large-text h3, body.large-text details > summary { font-size: 25px; }
-    body.large-text .fine-print, body.large-text .tab-button { font-size: 19px; }
+    body.large-text .fine-print, body.large-text .tab-button { font-size: 20px; }
     @media (max-width: 32rem) {
       body { padding-left: .8rem; padding-right: .8rem; }
       .measurement { grid-template-columns: 1fr; gap: .2rem; }
@@ -267,14 +267,6 @@
     }
 
     // Requests the selected patient observation codes, reads Bundle entries, and reports failure without hiding identity.
-    function searchRequestedObservations(client, patientId) {
-      var codes = ["8302-2", "85354-9", "8480-6", "8462-4", "2085-9", "13457-7"];
-      var query = "Observation?patient=" + encodeURIComponent(patientId) + "&code=" + codes.join(",") + "&_count=100";
-      return client.request(query).then(function (bundle) {
-        return { items: ((bundle && bundle.entry) || []).map(function (entry) { return entry.resource; }).filter(Boolean), failed: false };
-      }).catch(function () { return { items: [], failed: true }; });
-    }
-
     function search(client, type, patientId) {
       return client.request(type + "?patient=" + encodeURIComponent(patientId) + "&_count=20")
         .then(function (bundle) {
