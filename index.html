@@ -45,7 +45,7 @@
     .welcome-screen { width: min(560px, 100%); min-height: calc(100vh - 7rem); margin: 0 auto; display: flex; flex-direction: column; }
     .welcome-copy { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
     .welcome-mark { width: 96px; height: 96px; border-radius: 24px; background: #F7E1DA; display: grid; place-items: center; margin: 1rem 0 1.5rem; }
-    .welcome-mark svg { width: 58px; height: 58px; }
+    .welcome-mark svg { width: 52px; height: 52px; }
     .welcome-title { max-width: 560px; margin: 0; font: 600 clamp(38px, 6vw, 54px)/1.12 "Fraunces", Georgia, serif; letter-spacing: -.02em; }
     .welcome-title em { color: #C2562A; font: italic 500 1em/1.12 "Fraunces", Georgia, serif; }
     .welcome-sentence { max-width: 510px; margin: 1.1rem auto 0; color: #4E605F; font-size: 18px; line-height: 1.55; }
@@ -113,16 +113,13 @@
   <header class="app-header">
     <div class="brand" aria-label="MedSync">
       <div class="logo-square">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="MedSync logo" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4.3 9.2A8 8 0 0 1 17.6 5.4"/>
-          <path d="M17.9 2.6v3.1h-3.1"/>
-          <path d="M19.7 14.8A8 8 0 0 1 6.4 18.6"/>
-          <path d="M6.1 21.4v-3.1h3.1"/>
-          <g transform="rotate(-45 12 12)">
-            <rect x="7.4" y="9.5" width="9.2" height="5" rx="2.5" fill="#FFFFFF" stroke="none"/>
-            <path d="M12 9.5h2.1a2.5 2.5 0 0 1 0 5H12z"/>
-          </g>
-        </svg>
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#2F4F57"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2.5" width="12" height="4" rx="1.3" fill="#2F4F57"/>
+            <path d="M7 6.5h10v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/>
+            <rect x="8.8" y="10.5" width="6.4" height="6.5" rx="1" fill="#FFFFFF" stroke="none"/>
+            <path d="M10 13.9l1.6 1.6 2.6-3" stroke="#C2562A" stroke-width="1.9"/>
+          </svg>
       </div>
       <h1 class="brand-name" aria-label="MedSync"><span class="brand-med">Med</span><span class="brand-sync">Sync</span></h1>
     </div>
