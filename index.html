@@ -323,6 +323,8 @@
     .slot.is-now .slot-icon { background: #2F4F57; color: #fff; }
     .slot-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
     .how .when { display: block; margin-top: .35rem; color: #2F5E52; font-weight: 700; font-size: 15px; }
+
+    .slot[data-key="weekly"] .slot-hint { color: #9A4A1C; font-weight: 700; }
   </style>
 </head>
 <body class="welcome-mode">
@@ -345,16 +347,13 @@
   <main>
     <section id="signed-out" class="welcome-screen" aria-labelledby="welcome-heading">
       <div class="welcome-copy">
-        <div class="welcome-art"><svg class="illo" viewBox="0 0 280 260" role="img" aria-label="MedSync logo: a pill bottle with a check mark">
-  <circle cx="140" cy="132" r="112" fill="#FBF7E8"/>
+        <div class="welcome-art"><svg class="illo" viewBox="0 0 280 264" role="img" aria-label="MedSync logo: a pill bottle with a check mark">
+  <circle cx="140" cy="132" r="130" fill="rgba(255,255,255,0.08)"/>
+  <circle cx="140" cy="132" r="108" fill="#FBF7E8"/>
   <rect x="98" y="62" width="84" height="26" rx="8" fill="#2F4F57"/>
   <path d="M104 88h72v104a16 16 0 0 1-16 16h-40a16 16 0 0 1-16-16z" fill="#FFFFFF" stroke="#2F4F57" stroke-width="7" stroke-linejoin="round"/>
   <rect x="116" y="118" width="48" height="52" rx="8" fill="#F7E1DA"/>
   <path d="M126 145l10 10 19-21" stroke="#C2562A" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <g transform="rotate(-35 214 98)"><rect x="194" y="89" width="40" height="18" rx="9" fill="#FFFFFF" stroke="#2F4F57" stroke-width="3"/><path d="M214 90.5h11a7.5 7.5 0 0 1 0 15h-11z" fill="#F0905C"/></g>
-  <circle cx="66" cy="176" r="13" fill="#3D6B5E"/><path d="M60 176l4 4 8-8.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M70 92v10M65 97h10" stroke="#D2BD45" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="214" cy="190" r="7" fill="#F7E1DA"/>
 </svg></div>
         <h2 id="welcome-heading" class="welcome-title">All your medicines, in <em>one list.</em></h2>
         <p class="welcome-sentence">Your clinic sets you up in a minute. Then share one up-to-date list with every doctor you see.</p>
@@ -635,6 +634,7 @@
       evening: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 9v3M8 13l-1.5-1.5M16 13l1.5-1.5"/><path d="M9 6l3 3 3-3"/></svg>',
       bedtime: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
       any: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      weekly: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg>',
       asneeded: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>'
     };
     var SLOTS = [
@@ -643,7 +643,8 @@
       { key: "evening", label: "Evening", hint: "around 6 pm" },
       { key: "bedtime", label: "Bedtime", hint: "around 10 pm" },
       { key: "any", label: "Once today", hint: "any time – your prescription doesn’t say when" },
-      { key: "asneeded", label: "Only when needed", hint: "not counted in today’s total" }
+      { key: "asneeded", label: "Only when needed", hint: "not counted in today’s total" },
+      { key: "weekly", label: "Once a week", hint: "NOT every day – check which day with your pharmacist" }
     ];
 
     // Works out when in the day a medicine is taken, from
@@ -651,10 +652,13 @@
     // timing.code such as BID/TID, frequency per day, or the directions text).
     // These are suggested times, not medical instructions.
     function slotsFor(item) {
+      if (isHospitalMed(item)) return ["hospital"];
       var d = item && Array.isArray(item.dosageInstruction) ? item.dosageInstruction[0] : null;
       if (!d) return ["any"];
       if (d.asNeededBoolean || d.asNeededCodeableConcept) return ["asneeded"];
       var r = (d.timing && d.timing.repeat) || {};
+      // Weekly or monthly medicines must never appear as daily ones.
+      if (r.periodUnit === "wk" || r.periodUnit === "mo" || (r.periodUnit === "d" && r.period >= 7)) return ["weekly"];
       var out = [];
       (r.when || []).forEach(function (w) {
         if (/^(MORN|ACM|CM|PCM|WAKE)/.test(w)) out.push("morning");
@@ -662,6 +666,11 @@
         else if (/^(EVE|ACV|CV|PCV|NIGHT)/.test(w)) out.push("evening");
         else if (/^(HS|PHS)/.test(w)) out.push("bedtime");
       });
+      // Generic "with meals" (C, AC, PC): spread by how many times a day.
+      if (!out.length && (r.when || []).some(function (w) { return /^(C|AC|PC)$/.test(w); })) {
+        var meals = perDay(r);
+        out = meals >= 3 ? ["morning", "midday", "evening"] : meals === 2 ? ["morning", "evening"] : ["morning"];
+      }
       (r.timeOfDay || []).forEach(function (t) {
         var h = parseInt(t, 10);
         out.push(h < 11 ? "morning" : h < 16 ? "midday" : h < 20 ? "evening" : "bedtime");
@@ -675,17 +684,38 @@
       if (/\bQHS\b/.test(code) || /bedtime|at night/.test(text)) return ["bedtime"];
       if (/\bQPM\b/.test(code) || /evening/.test(text)) return ["evening"];
       if (/\bQAM\b/.test(code) || /morning/.test(text)) return ["morning"];
-      var perDay = r.frequency && r.period && (r.periodUnit === "d" || r.periodUnit === "day") ? r.frequency / r.period : 0;
-      if (perDay >= 4) return ["morning", "midday", "evening", "bedtime"];
-      if (perDay === 3) return ["morning", "midday", "evening"];
-      if (perDay === 2) return ["morning", "evening"];
+      var times = perDay(r);
+      if (times >= 4) return ["morning", "midday", "evening", "bedtime"];
+      if (times === 3) return ["morning", "midday", "evening"];
+      if (times === 2) return ["morning", "evening"];
       return ["any"];
+    }
+
+    // How many times a day, from frequency/period (e.g. every 8 hours = 3).
+    function perDay(r) {
+      if (!r || !r.frequency || !r.period) return 0;
+      if (r.periodUnit === "d") return r.frequency / r.period;
+      if (r.periodUnit === "h") return Math.round(r.frequency * 24 / r.period);
+      return 0;
+    }
+
+    // Medicines given in hospital (inpatient category, or given by IV or injection)
+    // are not part of a patient's home routine.
+    function isHospitalMed(item) {
+      var inpatient = (item.category || []).some(function (c) { return (c.coding || []).some(function (x) { return x.code === "inpatient"; }); });
+      var d = item.dosageInstruction && item.dosageInstruction[0];
+      var route = d && d.route ? codeText(d.route).toLowerCase() : "";
+      return inpatient || /intravenous|\biv\b|intramuscular|injection/.test(route);
     }
     function unique(list) { return list.filter(function (v, i) { return list.indexOf(v) === i; }); }
     function scheduleLabel(item) {
-      var names = { morning: "Morning", midday: "Midday", evening: "Evening", bedtime: "Bedtime", any: "Once a day, any time", asneeded: "Only when needed" };
+      var names = { morning: "Morning", midday: "Midday", evening: "Evening", bedtime: "Bedtime", any: "Once a day, any time", asneeded: "Only when needed", weekly: "Once a week (not daily)", hospital: "Given in hospital" };
       var slots = slotsFor(item);
       return slots.length > 1 ? slots.map(function (k) { return names[k]; }).join(", ").replace(/, ([^,]*)$/, " and $1") : names[slots[0]];
+    }
+    function weekKey() {
+      var d = new Date(), start = new Date(d.getFullYear(), 0, 1);
+      return d.getFullYear() + "-w" + Math.ceil(((d - start) / 86400000 + start.getDay() + 1) / 7);
     }
     function currentSlot() {
       var h = new Date().getHours();
@@ -699,10 +729,10 @@
       list.textContent = "";
       todayDoses = [];
       if (meds === null) { empty.hidden = false; empty.textContent = "We couldn’t load your medicines from your clinic. Please try again later."; updateTakenCount(); return; }
-      var active = meds.filter(isActive).filter(function (m) { return !reportedStopped(m); });
+      var active = meds.filter(isActive).filter(function (m) { return !reportedStopped(m) && !isHospitalMed(m); });
       if (!active.length) {
         empty.hidden = false;
-        empty.textContent = "No current medicines were found from your clinic. This doesn’t mean you take none – check with your doctor.";
+        empty.textContent = "No current home medicines were found from your clinic. This doesn’t mean you take none – check with your doctor.";
         updateTakenCount();
         return;
       }
@@ -714,14 +744,15 @@
         if (!inSlot.length) return;
         var group = document.createElement("li");
         group.className = "slot" + (slot.key === now ? " is-now" : "");
+        group.setAttribute("data-key", slot.key);
         group.innerHTML = '<div class="slot-head"><span class="slot-icon"></span><span class="slot-title"></span><span class="slot-hint"></span>' + (slot.key === now ? '<span class="now-chip">Now</span>' : "") + '</div><ul class="slot-list"></ul>';
         group.querySelector(".slot-icon").innerHTML = ICONS[slot.key];
         group.querySelector(".slot-title").textContent = slot.label;
         group.querySelector(".slot-hint").textContent = slot.hint;
         var ul = group.querySelector(".slot-list");
         inSlot.forEach(function (item) {
-          var doseKey = item.id + ":" + slot.key;
-          if (slot.key !== "asneeded") todayDoses.push(doseKey);
+          var doseKey = item.id + ":" + slot.key + (slot.key === "weekly" ? ":" + weekKey() : "");
+          if (slot.key !== "asneeded" && slot.key !== "weekly") todayDoses.push(doseKey);
           var li = document.createElement("li");
           var button = document.createElement("button");
           button.type = "button";
@@ -730,11 +761,13 @@
           button.setAttribute("aria-label", medicationName(item) + ", " + slot.label);
           button.innerHTML = '<span class="pill-tile t' + (active.indexOf(item) % 4) + '">' + PILL_ICON + '</span><span class="med-text"><span class="med-name"></span><span class="med-sub"></span></span><span class="tick">' + TICK + '</span>';
           button.querySelector(".med-name").textContent = medicationName(item);
-          button.querySelector(".med-sub").textContent = howToTake(item) || "Ask your pharmacist how to take this";
+          button.querySelector(".med-sub").textContent = (howToTake(item) || "Ask your pharmacist how to take this") + (slot.key === "weekly" ? " · taken this week?" : "");
+          var store = slot.key === "weekly" ? "medsync-weekly-" + patientKey : todayKey();
+          button.setAttribute("aria-pressed", String(!!readJson(store, {})[doseKey]));
           button.addEventListener("click", function () {
-            var nowTaken = readJson(todayKey(), {});
+            var nowTaken = readJson(store, {});
             nowTaken[doseKey] = !nowTaken[doseKey];
-            writeJson(todayKey(), nowTaken);
+            writeJson(store, nowTaken);
             button.setAttribute("aria-pressed", String(nowTaken[doseKey]));
             updateTakenCount();
           });
@@ -796,7 +829,9 @@
         + '<button type="button" class="fix-button">Something wrong?</button></div><div class="details" hidden></div>';
       li.querySelector("h3").textContent = medicationName(item);
       li.querySelector(".how-text").textContent = howToTake(item) || "Your prescription doesn’t say. Ask your pharmacist how to take this.";
-      li.querySelector(".when").textContent = "When: " + scheduleLabel(item);
+      li.querySelector(".when").textContent = isHospitalMed(item)
+        ? "Given in hospital by your care team – not part of your daily list at home."
+        : "When: " + scheduleLabel(item);
       li.querySelector(".meta").textContent = [prescriber(item), item.authoredOn ? "prescribed " + dateOnly(item.authoredOn) : ""].filter(Boolean).join(" · ");
       var toggle = li.querySelector(".learn-toggle");
       var details = li.querySelector(".details");
@@ -895,15 +930,24 @@
       if (d.text) return d.text;
       var parts = [];
       var dose = d.doseAndRate && d.doseAndRate[0] && d.doseAndRate[0].doseQuantity;
-      if (dose && dose.value != null) parts.push(dose.value + " " + (dose.unit || (dose.value === 1 ? "dose" : "doses")));
+      if (dose && dose.value != null) {
+        var u = dose.unit || "dose";
+        parts.push(dose.value + " " + (dose.value !== 1 && /^(tablet|capsule|dose|puff|drop)$/i.test(u) ? u + "s" : u));
+      }
       var r = d.timing && d.timing.repeat;
       if (r && r.frequency && r.period) {
         var unit = { h: "hour", d: "day", wk: "week", mo: "month" }[r.periodUnit] || r.periodUnit;
-        parts.push(r.period === 1 ? (r.frequency === 1 ? "once" : r.frequency === 2 ? "twice" : r.frequency + " times") + " a " + unit
-                                  : r.frequency + " time(s) every " + r.period + " " + unit + "s");
+        var times = r.frequency === 1 ? "once" : r.frequency === 2 ? "twice" : r.frequency + " times";
+        parts.push(r.period === 1 ? times + " a " + unit
+          : r.frequency === 1 ? "every " + r.period + " " + unit + "s"
+          : times + " every " + r.period + " " + unit + "s");
       } else if (d.timing && d.timing.code) {
         parts.push(codeText(d.timing.code));
       }
+      var when = (r && r.when) || [];
+      if (when.some(function (w) { return /^AC/.test(w); })) parts.push("before meals");
+      else if (when.some(function (w) { return /^PC/.test(w); })) parts.push("after meals");
+      else if (when.some(function (w) { return /^C[MDV]?$/.test(w); })) parts.push("with meals");
       if (d.asNeededBoolean) parts.push("only when needed");
       if (d.route) parts.push(codeText(d.route).toLowerCase());
       return parts.join(", ");
