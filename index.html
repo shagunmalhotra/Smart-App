@@ -96,7 +96,58 @@
     details { margin-top: 1rem; }
     details > summary { font-size: 22px; font-weight: 700; cursor: pointer; padding: 1rem 0; }
     textarea { width: 100%; min-height: 6rem; border: 2px solid #DCD6BC; border-radius: 12px; padding: .75rem; }
-    #qr { display: none; margin-top: .75rem; }
+    .hello { padding: 1.2rem .2rem .2rem; }
+    .hello h2 { font-size: 34px; margin: 0; }
+    .hello p { margin: .3rem 0 0; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    .card-head h2 { margin: 0; }
+    .count-pill { flex: none; padding: .3rem .8rem; border-radius: 999px; background: #E3EAE8; color: #3D6B5E; font-weight: 700; font-size: 15px; }
+    .med-rows { list-style: none; margin: .8rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+    .med-toggle { width: 100%; display: flex; align-items: center; gap: .9rem; text-align: left; min-height: 64px; padding: .7rem .9rem; border-radius: 18px; border: 2px solid #E8E2C8; background: #FBF7E8; color: #1F3439; cursor: pointer; }
+    .med-toggle .tick { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid #B8C2BF; background: #fff; display: grid; place-items: center; }
+    .med-toggle .tick svg { opacity: 0; }
+    .med-toggle[aria-pressed="true"] { background: #E9F1EE; border-color: #3D6B5E; }
+    .med-toggle[aria-pressed="true"] .tick { background: #3D6B5E; border-color: #3D6B5E; }
+    .med-toggle[aria-pressed="true"] .tick svg { opacity: 1; }
+    .med-name { display: block; font-weight: 700; line-height: 1.35; }
+    .med-sub { display: block; color: #4E605F; font-size: 15px; line-height: 1.4; }
+    .med-toggle[aria-pressed="true"] .med-sub::after { content: " · Taken"; color: #3D6B5E; font-weight: 700; }
+    .fine-print.small { font-size: 14px; }
+    .link-card { width: 100%; display: flex; align-items: center; gap: 1rem; text-align: left; cursor: pointer; font: inherit; color: #1F3439; }
+    .link-icon { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; }
+    .link-icon.green { background: #E3EAE8; color: #3D6B5E; }
+    .link-icon.blush { background: #F7E1DA; color: #7A3410; }
+    .link-text { flex: 1; display: flex; flex-direction: column; }
+    .link-text strong { font-size: 19px; }
+    .link-text span { color: #4E605F; font-size: 16px; }
+    .chev { flex: none; color: #2F4F57; }
+    .panel-title { margin: 1.2rem 0 .2rem; font-size: 32px; }
+    .item-list { list-style: none; margin: .2rem 0 0; padding: 0; }
+    .item-list > li { padding: .8rem 0; border-top: 1px solid #EFEADA; }
+    .item-list > li:first-child { border-top: 0; }
+    .item-row { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+    .item-name { font-weight: 700; line-height: 1.4; }
+    .item-sub { display: block; color: #4E605F; font-size: 15px; font-weight: 400; }
+    .fix-button { flex: none; min-height: 44px; padding: .4rem .8rem; border-radius: 12px; border: 1.5px solid #DCD6BC; background: #fff; color: #2F4F57; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .fix-form { margin-top: .7rem; padding: .9rem; border-radius: 16px; background: #FBF7E8; display: flex; flex-direction: column; gap: .6rem; }
+    .fix-form select, .fix-form textarea { width: 100%; font: inherit; font-size: 16px; border: 1.5px solid #DCD6BC; border-radius: 12px; padding: .6rem .7rem; background: #fff; color: #1F3439; }
+    .fix-form textarea { min-height: 4.5rem; }
+    .fix-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .fix-actions button { min-height: 48px; border-radius: 14px; padding: .5rem 1rem; font-weight: 700; cursor: pointer; }
+    .pending { display: inline-block; margin-top: .45rem; padding: .25rem .7rem; border-radius: 999px; background: #FCE4D4; color: #7A3410; font-size: 14px; font-weight: 700; }
+    .empty-note { color: #4E605F; }
+    .choices { border: 0; padding: 0; margin: 1rem 0; display: flex; flex-direction: column; gap: .6rem; }
+    .choices legend { font-weight: 700; margin-bottom: .5rem; }
+    .choice { display: flex; gap: .8rem; align-items: flex-start; padding: .9rem 1rem; border-radius: 16px; border: 2px solid #E8E2C8; background: #FBF7E8; cursor: pointer; }
+    .choice:has(input:checked) { border-color: #2F4F57; background: #fff; }
+    .choice input { width: 22px; height: 22px; margin-top: .2rem; accent-color: #2F4F57; }
+    .choice span span { display: block; color: #4E605F; font-size: 15px; }
+    .primary-button.wide { width: 100%; font-size: 19px; }
+    #qr-wrap { margin-top: 1rem; text-align: center; }
+    #qr { display: inline-block; padding: 14px; background: #fff; border-radius: 20px; border: 1px solid #DCD6BC; }
+    #qr img, #qr canvas { display: block; }
+    .qr-note { font-weight: 700; margin: .7rem 0; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .tab-panel > .card:first-child { margin-top: .25rem; }
     body.large-text { font-size: 21px; }
     body.large-text h1 { font-size: 36px; }
@@ -157,61 +208,70 @@
 
     <section id="record" hidden>
       <section id="home-panel" class="tab-panel" aria-labelledby="greeting">
-        <div class="card">
+        <div class="hello">
           <h2 id="greeting">Good day</h2>
-          <p id="identity" class="identity"></p>
+          <p id="connected" class="secondary-text">Connected to SMART Demo Clinic</p>
         </div>
         <section class="card" aria-labelledby="todays-medicines-heading">
-          <h2 id="todays-medicines-heading">Today’s medicines</h2>
-          <ul id="active-medications" class="medication-list"></ul>
-          <p id="medications-empty" class="secondary-text" hidden>No active medicines are listed.</p>
-          <button id="checkin-button" class="secondary-button checkin-button" type="button" aria-pressed="false">I took them</button>
-          <p class="fine-print">Optional. Skipping a day is fine.</p>
-          <p id="checkin-status" class="success" role="status" aria-live="polite"></p>
+          <div class="card-head"><h2 id="todays-medicines-heading">Today’s medicines</h2><span id="taken-count" class="count-pill" hidden></span></div>
+          <p class="fine-print">Tap each one after you take it. Optional – skipping a day is fine.</p>
+          <ul id="active-medications" class="med-rows"></ul>
+          <p id="medications-empty" class="secondary-text" hidden></p>
+          <p class="fine-print small">Saved on this device only.</p>
         </section>
-        <section id="things-to-check" class="card check-card" aria-labelledby="things-to-check-heading" hidden>
-          <h2 id="things-to-check-heading">Things to check</h2>
-        </section>
-        <button id="doctor-share-link" class="card" type="button" style="width:100%;text-align:left;border:0;font:inherit;cursor:pointer">
-          <h2>Seeing a doctor?</h2>
-          <p class="secondary-text">Bring your health summary with you. Open Share to create a health link.</p>
-          <span class="primary-button" style="display:inline-flex;align-items:center">Go to Share</span>
+        <button id="doctor-share-link" class="card link-card" type="button">
+          <span class="link-icon green"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M17 20h4M20 18v3"/></svg></span>
+          <span class="link-text"><strong>Seeing a doctor?</strong><span>Show them a QR code of your medicines.</span></span>
+          <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
-
-        <details class="card" id="full-summary">
-          <summary>Full health summary</summary>
-          <section aria-labelledby="recent-results-heading">
-            <h2 id="recent-results-heading">Recent results</h2>
-            <p id="observation-status" class="secondary-text" role="status" aria-live="polite">Loading recent results…</p>
-            <dl class="measurements">
-              <div class="measurement"><dt>Height</dt><dd id="height-result">Loading…</dd></div>
-              <div class="measurement"><dt>Blood pressure</dt><dd id="blood-pressure-result">Loading…</dd></div>
-              <div class="measurement"><dt>HDL</dt><dd id="hdl-result">Loading…</dd></div>
-              <div class="measurement"><dt>LDL</dt><dd id="ldl-result">Loading…</dd></div>
-            </dl>
-          </section>
-          <section aria-labelledby="problems-heading"><h2 id="problems-heading">Problems</h2><ul id="problems" class="summary-list"></ul></section>
-          <section aria-labelledby="allergies-heading"><h2 id="allergies-heading">Allergies</h2><ul id="allergies" class="summary-list"></ul></section>
-          <section aria-labelledby="medications-heading"><h2 id="medications-heading">Medications</h2><ul id="medications" class="summary-list"></ul></section>
-          <section aria-labelledby="immunizations-heading"><h2 id="immunizations-heading">Immunizations</h2><ul id="immunizations" class="summary-list"></ul></section>
-          <section aria-labelledby="results-heading"><h2 id="results-heading">Results</h2><ul id="results" class="summary-list"></ul></section>
-        </details>
+        <button id="summary-link" class="card link-card" type="button">
+          <span class="link-icon blush"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span>
+          <span class="link-text"><strong>Check your health summary</strong><span>See something wrong? Tell your clinic.</span></span>
+          <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <p class="fine-print small">Shows records shared by your clinic only. Some information may be missing or out of date.</p>
         <p><a href="./" id="sign-out">Sign out</a></p>
       </section>
 
-      <section id="checkin-panel" class="tab-panel" aria-labelledby="checkin-heading" hidden>
-        <div class="card"><h2 id="checkin-heading">Check-in</h2><p>Coming soon</p></div>
+      <section id="summary-panel" class="tab-panel" aria-labelledby="summary-heading" hidden>
+        <h2 id="summary-heading" class="panel-title">My health summary</h2>
+        <p class="secondary-text">From SMART Demo Clinic. If something looks wrong, tap <strong>Something wrong?</strong> and your clinic’s staff will review it.</p>
+        <section class="card" aria-labelledby="about-heading"><h3 id="about-heading">About me</h3><p id="identity" class="identity"></p></section>
+        <section class="card" aria-labelledby="medications-heading"><h3 id="medications-heading">Medicines</h3><ul id="medications" class="item-list"></ul></section>
+        <section class="card" aria-labelledby="problems-heading"><h3 id="problems-heading">Health problems</h3><ul id="problems" class="item-list"></ul></section>
+        <section class="card" aria-labelledby="allergies-heading"><h3 id="allergies-heading">Allergies</h3><ul id="allergies" class="item-list"></ul></section>
+        <section class="card" aria-labelledby="immunizations-heading"><h3 id="immunizations-heading">Vaccines</h3><ul id="immunizations" class="item-list"></ul></section>
+        <section class="card" aria-labelledby="recent-results-heading">
+          <h3 id="recent-results-heading">Recent results</h3>
+          <p id="observation-status" class="secondary-text" role="status" aria-live="polite">Loading recent results…</p>
+          <dl class="measurements">
+            <div class="measurement"><dt>Height</dt><dd id="height-result">Loading…</dd></div>
+            <div class="measurement"><dt>Blood pressure</dt><dd id="blood-pressure-result">Loading…</dd></div>
+            <div class="measurement"><dt>HDL</dt><dd id="hdl-result">Loading…</dd></div>
+            <div class="measurement"><dt>LDL</dt><dd id="ldl-result">Loading…</dd></div>
+          </dl>
+        </section>
+        <details class="card"><summary>All other results</summary><ul id="results" class="item-list"></ul></details>
+        <p class="fine-print small">MedSync can only read your clinic’s record, not change it. Corrections are saved on this device and marked for your clinic to review.</p>
       </section>
 
       <section id="share-panel" class="tab-panel" aria-labelledby="share-heading" hidden>
+        <h2 id="share-heading" class="panel-title">Show your doctor</h2>
         <div class="card">
-          <h2 id="share-heading">Share your summary</h2>
-          <p class="secondary-text">Create a SMART Health Link to share your encrypted International Patient Summary with your care team.</p>
-          <button id="share" class="primary-button" type="button">Create health link</button>
+          <p class="secondary-text">Make a QR code your doctor or pharmacist can scan. It’s encrypted, and only someone with the code can open it.</p>
+          <fieldset class="choices">
+            <legend>What to share</legend>
+            <label class="choice"><input type="radio" name="share-what" value="meds" checked><span><strong>My medicines</strong><span>Best for a new doctor or pharmacist</span></span></label>
+            <label class="choice"><input type="radio" name="share-what" value="full"><span><strong>Full health summary</strong><span>Medicines, problems, allergies, vaccines and results</span></span></label>
+          </fieldset>
+          <button id="share" class="primary-button wide" type="button">Make my QR code</button>
           <p id="share-status" class="secondary-text" role="status" aria-live="polite"></p>
-          <label for="share-link">Health link</label>
-          <textarea id="share-link" hidden readonly></textarea>
-          <p id="qr" aria-label="QR code for the SMART Health Link"></p>
+          <div id="qr-wrap" hidden>
+            <div id="qr" aria-label="QR code your doctor can scan"></div>
+            <p class="qr-note">Show this to your doctor. It works for 24 hours.</p>
+            <details><summary>Copy the link instead</summary><label for="share-link" class="visually-hidden">Health link</label><textarea id="share-link" readonly></textarea></details>
+          </div>
+          <p class="fine-print small">Includes any corrections you’ve reported. Built on SMART Health Links, a secure health-data standard.</p>
         </div>
       </section>
     </section>
@@ -219,7 +279,7 @@
   </main>
   <nav id="bottom-nav" class="bottom-nav" aria-label="Main navigation" hidden>
     <button class="tab-button" type="button" data-tab="home" aria-current="page">Home</button>
-    <button class="tab-button" type="button" data-tab="checkin">Check-in</button>
+    <button class="tab-button" type="button" data-tab="summary">Summary</button>
     <button class="tab-button" type="button" data-tab="share">Share</button>
   </nav>
   <script>
@@ -252,7 +312,7 @@
 
     // Shows one page section and marks its matching bottom navigation button.
     function showTab(name) {
-      var panels = { home: "home-panel", checkin: "checkin-panel", share: "share-panel" };
+      var panels = { home: "home-panel", summary: "summary-panel", share: "share-panel" };
       Object.keys(panels).forEach(function (key) {
         document.getElementById(panels[key]).hidden = key !== name;
       });
@@ -260,16 +320,11 @@
         if (button.getAttribute("data-tab") === name) button.setAttribute("aria-current", "page");
         else button.removeAttribute("aria-current");
       });
+      window.scrollTo(0, 0);
     }
 
     document.getElementById("doctor-share-link").addEventListener("click", function () { showTab("share"); });
-    document.getElementById("checkin-button").addEventListener("click", function (event) {
-      var button = event.currentTarget;
-      var checked = button.getAttribute("aria-pressed") !== "true";
-      button.setAttribute("aria-pressed", String(checked));
-      button.textContent = checked ? "Marked for today" : "I took them";
-      document.getElementById("checkin-status").textContent = checked ? "Marked on this device for today." : "Check-in cleared for today.";
-    });
+    document.getElementById("summary-link").addEventListener("click", function () { showTab("summary"); });
 
     FHIR.oauth2.ready()
       .then(loadSummary)
@@ -285,7 +340,8 @@
     });
 
     document.getElementById("share").addEventListener("click", function () {
-      createHealthLink(summary).catch(function (error) {
+      var mode = document.querySelector('input[name="share-what"]:checked').value;
+      createHealthLink(summary, mode).catch(function (error) {
         document.getElementById("share-status").textContent = error.message || String(error);
       });
     });
@@ -325,7 +381,7 @@
         .then(function (bundle) {
           return ((bundle && bundle.entry) || []).map(function (entry) { return entry.resource; }).filter(Boolean);
         })
-        .catch(function () { return []; });
+        .catch(function () { return null; });
     }
 
     // Requests only the listed patient observations, reads the returned Bundle entries, and reports failure separately so identity can still display.
@@ -337,13 +393,15 @@
       }).catch(function () { return { items: [], failed: true }; });
     }
 
-    // Reads a patient-scoped Bundle for an existing IPS section; unavailable sections display as empty.
+    // Reads a patient-scoped Bundle for an IPS section. Returns null (not an
+    // empty list) when the request fails, so the screen can say "couldn't load"
+    // instead of implying the patient has none.
     function search(client, type, patientId) {
-      return client.request(type + "?patient=" + encodeURIComponent(patientId) + "&_count=20")
+      return client.request(type + "?patient=" + encodeURIComponent(patientId) + "&_count=50")
         .then(function (bundle) {
           return ((bundle && bundle.entry) || []).map(function (entry) { return entry.resource; }).filter(Boolean);
         })
-        .catch(function () { return []; });
+        .catch(function (error) { console.warn(type + " search failed", error && error.message); return null; });
     }
 
     function showSummary(data) {
@@ -352,19 +410,21 @@
       document.getElementById("bottom-nav").hidden = false;
       showTab("home");
       var patient = data.patient;
+      patientKey = patient.id;
+      corrections = loadCorrections();
       document.getElementById("identity").textContent = [
         formatName(patient),
         patient.gender || "gender not recorded",
-        patient.birthDate || "birth date not recorded",
+        patient.birthDate ? "born " + patient.birthDate : "birth date not recorded",
         formatAge(patient.birthDate)
       ].join(" · ");
       document.getElementById("greeting").textContent = greeting(patient);
       renderActiveMedications(data.activeMedications);
-      fillList("problems", data.problems, function (item) { return codeText(item.code); });
-      fillList("allergies", data.allergies, function (item) { return codeText(item.code); });
-      fillList("medications", data.medications, medicationName);
-      fillList("immunizations", data.immunizations, function (item) { return codeText(item.vaccineCode); });
-      fillList("results", data.results, resultLine);
+      renderItems("medications", "MedicationRequest", data.medications, medicationName, medicationSub, "medicine");
+      renderItems("problems", "Condition", data.problems, function (item) { return codeText(item.code); }, conditionSub, "health problem");
+      renderItems("allergies", "AllergyIntolerance", data.allergies, function (item) { return codeText(item.code); }, null, "allergy");
+      renderItems("immunizations", "Immunization", data.immunizations, function (item) { return codeText(item.vaccineCode); }, function (item) { return dateOnly(item.occurrenceDateTime); }, "vaccine");
+      renderItems("results", "Observation", data.results, resultLine, function (item) { return dateOnly(item.effectiveDateTime || item.issued); }, "result");
       showRequestedObservations(data.requestedObservations, data.observationReadError);
     }
 
@@ -374,7 +434,7 @@
       var any = (items || []).length > 0;
       Object.keys(codes).forEach(function (nodeId) {
         var observation = newestObservation(items || [], codes[nodeId]);
-        document.getElementById(nodeId).textContent = observation ? quantityText(observation.valueQuantity, observation) : "Not recorded";
+        document.getElementById(nodeId).textContent = observation ? quantityText(observation.valueQuantity, observation) : "No result found";
       });
       var panel = newestObservation(items || [], "85354-9");
       var systolic = panel && newestComponent(panel, "8480-6");
@@ -385,10 +445,10 @@
       if (systolic && diastolic && systolic.valueQuantity && systolic.valueQuantity.value != null && diastolic.valueQuantity && diastolic.valueQuantity.value != null) {
         var unit = systolic.valueQuantity.unit || diastolic.valueQuantity.unit || "";
         pressureNode.textContent = systolic.valueQuantity.value + "/" + diastolic.valueQuantity.value + (unit ? " " + unit : "") + resultDate(panel || systolic);
-      } else { pressureNode.textContent = "Not recorded"; }
+      } else { pressureNode.textContent = "No result found"; }
       var status = document.getElementById("observation-status");
-      if (failed) status.textContent = "Recent results could not be loaded. Patient identity and the rest of the record are still available.";
-      else if (!any) status.textContent = "The sandbox patient has no matching observations.";
+      if (failed) status.textContent = "We couldn’t load recent results from your clinic.";
+      else if (!any) status.textContent = "No recent results were found from your clinic. This doesn’t mean you’ve never had these tests.";
       else status.textContent = "Most recent available values are shown.";
     }
 
@@ -421,7 +481,7 @@
 
     // Formats valueQuantity value and unit and adds a result date when present.
     function quantityText(quantity, resource) {
-      if (!quantity || quantity.value == null) return "Not recorded";
+      if (!quantity || quantity.value == null) return "No result found";
       return quantity.value + (quantity.unit ? " " + quantity.unit : "") + resultDate(resource);
     }
 
@@ -447,43 +507,176 @@
       return name && Array.isArray(name.given) && name.given[0] ? name.given[0] : "";
     }
 
-    // Lists active MedicationRequest resources using their medication name.
-    function renderActiveMedications(items) {
-      var active = (items || []).filter(function (item) { return item.status === "active"; });
-      var list = document.getElementById("active-medications");
-      list.textContent = "";
-      active.forEach(function (item) {
-        var row = document.createElement("li");
-        row.textContent = medicationName(item);
-        list.appendChild(row);
-      });
-      document.getElementById("medications-empty").hidden = active.length > 0;
+    var patientKey = "";
+    var corrections = {};
+    var TICK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>';
+
+    function todayKey() {
+      var d = new Date();
+      return "medsync-taken-" + patientKey + "-" + d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    }
+    function readJson(key, fallback) {
+      try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (error) { return fallback; }
+    }
+    function writeJson(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (error) {}
     }
 
-    function fillList(id, items, label) {
-      var list = document.getElementById(id);
+    // One row per active MedicationRequest. Each can be ticked separately,
+    // because a person may take some medicines and not others.
+    function renderActiveMedications(items) {
+      var list = document.getElementById("active-medications");
+      var empty = document.getElementById("medications-empty");
       list.textContent = "";
+      if (items === null) {
+        empty.hidden = false;
+        empty.textContent = "We couldn’t load your medicines from your clinic. Please try again later.";
+        return;
+      }
+      var active = items.filter(function (item) { return item.status === "active"; });
+      if (!active.length) {
+        empty.hidden = false;
+        empty.textContent = "No active medicines were found from your clinic. This doesn’t mean you take none – check with your doctor.";
+        document.getElementById("taken-count").hidden = true;
+        return;
+      }
+      empty.hidden = true;
+      var taken = readJson(todayKey(), {});
+      active.forEach(function (item) {
+        var li = document.createElement("li");
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "med-toggle";
+        button.setAttribute("aria-pressed", String(!!taken[item.id]));
+        button.innerHTML = '<span class="tick">' + TICK + '</span><span><span class="med-name"></span><span class="med-sub"></span></span>';
+        button.querySelector(".med-name").textContent = medicationName(item);
+        button.querySelector(".med-sub").textContent = dosageText(item) || "As directed";
+        button.addEventListener("click", function () {
+          var now = readJson(todayKey(), {});
+          now[item.id] = !now[item.id];
+          writeJson(todayKey(), now);
+          button.setAttribute("aria-pressed", String(now[item.id]));
+          updateTakenCount(active);
+        });
+        li.appendChild(button);
+        list.appendChild(li);
+      });
+      updateTakenCount(active);
+    }
+
+    function updateTakenCount(active) {
+      var taken = readJson(todayKey(), {});
+      var count = active.filter(function (item) { return taken[item.id]; }).length;
+      var pill = document.getElementById("taken-count");
+      pill.hidden = false;
+      pill.textContent = count + " of " + active.length + " taken";
+    }
+
+    function dosageText(resource) {
+      var d = resource && Array.isArray(resource.dosageInstruction) ? resource.dosageInstruction[0] : null;
+      return d && (d.text || (d.timing && d.timing.code && codeText(d.timing.code))) || "";
+    }
+    function medicationSub(item) {
+      var parts = [];
+      if (item.status) parts.push(item.status === "active" ? "Active" : "Status: " + item.status);
+      if (item.requester && item.requester.display) parts.push(item.requester.display);
+      if (item.authoredOn) parts.push("prescribed " + dateOnly(item.authoredOn));
+      return parts.join(" · ");
+    }
+    function conditionSub(item) {
+      var status = item.clinicalStatus && codeText(item.clinicalStatus);
+      var onset = dateOnly(item.onsetDateTime || item.recordedDate);
+      return [status, onset ? "since " + onset : ""].filter(Boolean).join(" · ");
+    }
+    function dateOnly(value) {
+      if (!value) return "";
+      // A plain date (YYYY-MM-DD) is read as local time so it doesn't shift a day.
+      var date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? value + "T00:00:00" : value);
+      return isNaN(date.getTime()) ? "" : date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    }
+
+    // Corrections the patient reports. MedSync has read-only access, so these
+    // are kept on this device, marked "waiting for clinic review", and added as
+    // notes to anything the patient shares.
+    function loadCorrections() { return readJson("medsync-corrections-" + patientKey, {}); }
+    function saveCorrections() { writeJson("medsync-corrections-" + patientKey, corrections); }
+
+    var REASONS = {
+      MedicationRequest: ["I don’t take this anymore", "The dose is wrong", "This isn’t my medicine", "Something else"],
+      default: ["This is wrong", "This is out of date", "This isn’t mine", "Something else"]
+    };
+
+    // Shows FHIR resources as a list. An empty list says nothing was found
+    // (never "none"), and a failed request says it couldn't be loaded.
+    function renderItems(listId, type, items, label, sub, noun) {
+      var list = document.getElementById(listId);
+      list.textContent = "";
+      if (items === null) {
+        var failed = document.createElement("li");
+        failed.className = "empty-note";
+        failed.textContent = "We couldn’t load this from your clinic.";
+        list.appendChild(failed);
+        return;
+      }
       if (!items.length) {
-        var empty = document.createElement("li");
-        empty.textContent = "None recorded";
-        list.appendChild(empty);
+        var none = document.createElement("li");
+        none.className = "empty-note";
+        none.textContent = "No " + noun + " records were found from your clinic. This doesn’t mean you have none – ask your doctor if you’re unsure.";
+        list.appendChild(none);
         return;
       }
       items.forEach(function (item) {
+        var key = type + "/" + item.id;
         var li = document.createElement("li");
-        li.textContent = label(item) || "Unnamed";
+        li.innerHTML = '<div class="item-row"><div class="item-name"><span class="name"></span><span class="item-sub"></span></div><button type="button" class="fix-button">Something wrong?</button></div>';
+        li.querySelector(".name").textContent = label(item) || "Unnamed";
+        li.querySelector(".item-sub").textContent = sub ? sub(item) : "";
+        var fixButton = li.querySelector(".fix-button");
+        fixButton.setAttribute("aria-label", "Something wrong with " + (label(item) || "this item") + "?");
+        fixButton.addEventListener("click", function () { openFix(li, key, type, fixButton); });
+        showPending(li, key);
         list.appendChild(li);
       });
+    }
+
+    function showPending(li, key) {
+      var old = li.querySelector(".pending");
+      if (old) old.remove();
+      if (!corrections[key]) return;
+      var badge = document.createElement("span");
+      badge.className = "pending";
+      badge.textContent = "Reported: " + corrections[key].reason + " · waiting for clinic review";
+      li.appendChild(badge);
+    }
+
+    function openFix(li, key, type, fixButton) {
+      if (li.querySelector(".fix-form")) return;
+      var form = document.createElement("div");
+      form.className = "fix-form";
+      var reasons = REASONS[type] || REASONS.default;
+      form.innerHTML = '<label>What’s wrong?<select></select></label><label>Anything to add? (optional)<textarea maxlength="300"></textarea></label><div class="fix-actions"><button type="button" class="primary-button send">Send to clinic for review</button><button type="button" class="secondary-button cancel">Cancel</button></div>';
+      var select = form.querySelector("select");
+      reasons.forEach(function (reason) { var o = document.createElement("option"); o.textContent = reason; select.appendChild(o); });
+      form.querySelector(".cancel").addEventListener("click", function () { form.remove(); fixButton.focus(); });
+      form.querySelector(".send").addEventListener("click", function () {
+        corrections[key] = { reason: select.value, note: form.querySelector("textarea").value.trim(), date: new Date().toISOString() };
+        saveCorrections();
+        form.remove();
+        showPending(li, key);
+        fixButton.focus();
+      });
+      li.appendChild(form);
+      select.focus();
     }
 
     // SMART Health Link: encrypt the IPS, host it on the public SHL demo API,
     // then put that short manifest URL in the link. Spec:
     // https://hl7.org/fhir/uv/smart-health-cards-and-links/links-specification.html
-    async function createHealthLink(data) {
+    async function createHealthLink(data, mode) {
       var status = document.getElementById("share-status");
       status.textContent = "Encrypting the summary…";
       var jose = await import("https://cdn.jsdelivr.net/npm/jose@4.15.5/+esm");
-      var bundle = ipsBundle(data);
+      var bundle = ipsBundle(data, mode);
       var keyBytes = crypto.getRandomValues(new Uint8Array(32));
       var key = base64url(keyBytes);
       var token = await new jose.CompactEncrypt(new TextEncoder().encode(JSON.stringify(bundle)))
@@ -511,58 +704,75 @@
       var payload = {
         url: "https://api.vaxx.link/api/shl/" + shl.id,
         key: key,
-        label: "International Patient Summary"
+        label: mode === "meds" ? "My medicines (MedSync)" : "My health summary (MedSync)",
+        // Expiry in seconds since 1970: 24 hours from now.
+        exp: Math.floor(Date.now() / 1000) + 24 * 60 * 60
       };
       var shlink = "shlink:/" + base64url(JSON.stringify(payload));
       var viewer = "https://viewer.tcpdev.org/shlink.html#" + shlink;
 
-      var box = document.getElementById("share-link");
-      box.hidden = false;
-      box.value = viewer;
+      document.getElementById("share-link").value = viewer;
+      document.getElementById("qr-wrap").hidden = false;
       await drawQr(viewer);
-      status.textContent = "Scan this code, or copy the link.";
+      status.textContent = "";
     }
 
     function drawQr(text) {
       var holder = document.getElementById("qr");
-      holder.style.display = "block";
       holder.textContent = "";
       new QRCode(holder, {
         text: text,
-        width: 240,
-        height: 240,
+        width: 230,
+        height: 230,
         correctLevel: QRCode.CorrectLevel.L
       });
     }
 
-    function ipsBundle(data) {
-      var patient = data.patient;
-      var entries = [entry(patient)];
-      var problems = data.problems.map(entry);
-      var allergies = data.allergies.map(entry);
-      var medications = data.medications.map(entry);
-      var immunizations = data.immunizations.map(entry);
-      var results = data.results.map(entry);
-      entries = entries.concat(problems, allergies, medications, immunizations, results);
+    // Copies a resource and adds the patient's reported correction as a note,
+    // so the doctor sees it without the clinic's record being changed.
+    function withCorrection(resource, type) {
+      var copy = JSON.parse(JSON.stringify(resource));
+      var c = corrections[type + "/" + resource.id];
+      if (c) {
+        copy.note = (copy.note || []).concat([{ text: "Patient reports (" + c.date.slice(0, 10) + "): " + c.reason + (c.note ? " – " + c.note : "") }]);
+      }
+      return copy;
+    }
 
+    // Builds an International Patient Summary document Bundle: a Composition
+    // first, then the Patient and the resources each section points to.
+    // mode "meds" shares only the medicines section.
+    function ipsBundle(data, mode) {
+      var patient = data.patient;
+      var list = function (items, type) { return (items || []).map(function (r) { return entry(withCorrection(r, type)); }); };
+      var medications = list(data.medications, "MedicationRequest");
+      var sections = [section("Medications", "10160-0", medications)];
+      var entries = [entry(patient)].concat(medications);
+      if (mode !== "meds") {
+        var problems = list(data.problems, "Condition");
+        var allergies = list(data.allergies, "AllergyIntolerance");
+        var immunizations = list(data.immunizations, "Immunization");
+        var results = list(data.results, "Observation");
+        sections = [
+          section("Problems", "11450-4", problems),
+          section("Allergies and intolerances", "48765-2", allergies)
+        ].concat(sections, [
+          section("Immunizations", "11369-6", immunizations),
+          section("Results", "30954-2", results)
+        ]);
+        entries = entries.concat(problems, allergies, immunizations, results);
+      }
       var composition = {
         resourceType: "Composition",
         status: "final",
         type: loinc("60591-5", "Patient summary Document"),
         subject: { reference: "urn:uuid:" + patient.id },
         date: new Date().toISOString(),
-        title: "International Patient Summary",
-        author: [{ display: "SMART Patient App" }],
-        section: [
-          section("Problems", "11450-4", problems),
-          section("Allergies and intolerances", "48765-2", allergies),
-          section("Medications", "10160-0", medications),
-          section("Immunizations", "11369-6", immunizations),
-          section("Results", "30954-2", results)
-        ]
+        title: mode === "meds" ? "My medicines" : "International Patient Summary",
+        author: [{ display: "MedSync (patient-shared)" }],
+        section: sections
       };
       entries.unshift(entry(composition));
-
       return {
         resourceType: "Bundle",
         type: "document",
