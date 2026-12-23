@@ -297,7 +297,6 @@ These are plans, not features of the current demo.
 
 - **Register once:** the clinic, or the health system that runs its EHR, registers MedSync once as a SMART app. That gives MedSync a client ID and sets the approved redirect address and read-only scopes.
 - **Share the FHIR address:** the clinic publishes its FHIR server address.
-- **Setup, not custom building:** in the US, certified EHRs are already required to support SMART patient access, so connecting is mainly configuration.
 
 **Connecting more clinics**
 
