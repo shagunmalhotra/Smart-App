@@ -27,7 +27,8 @@ Use a private or incognito window. A phone works best, or a desktop browser narr
 2. Tap **Simulate scan (demo)**. The app shows **"We found your clinic!"** Tap **Continue**.
 3. The setup code **MED-4821** is already filled in from the scanned QR code. Tap **Text me a code**.
 4. Enter the demo one-time code **123456** and tap **Sign in**.
-5. The browser goes to the sandbox's authorization server. The **Authorize App Launch** screen lists the permissions MedSync is asking for. Tap **Approve**, and the sandbox sends you back to MedSync.
+5. The **Before you connect** screen explains, in plain words, what MedSync will ask the clinic to see and why. Tap **Continue to my clinic**.
+6. The browser goes to the sandbox's authorization server. The **Authorize App Launch** screen lists the permissions MedSync is asking for. Tap **Approve**, and the sandbox sends you back to MedSync.
 
 **What a successful launch shows:**
 
@@ -186,6 +187,7 @@ MedSync only reads, so it asks for no write scopes.
 
 **Approval screen and demo-only settings:**
 
+- Before sign-in, MedSync's **Before you connect** screen lists each permission in plain words with a short reason. For example, "Your allergies – so any doctor you share with knows what to avoid". It also says MedSync can only read, not change, the record. This matches the scopes requested in `authorize()`.
 - During sign-in, the sandbox shows its **Authorize App Launch** screen listing the requested permissions. The patient taps **Approve** (or **Deny**).
 - The sandbox's patient-picker login is skipped, because the clinic QR has already linked the patient (Miley). The clinic setup screens and texted code stand in for it.
 - The authorization code and access-token exchange happens in full.
