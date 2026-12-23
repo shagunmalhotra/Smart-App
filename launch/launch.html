@@ -3,19 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Choose a patient | SMART Patient App</title>
+  <title>MedSync | Choose a patient</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 40rem; line-height: 1.4; }
-    button { font: inherit; padding: 0.5rem 0.9rem; }
-    .error { color: #8a1f1f; }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 44rem; min-height: 100vh; padding: 0 1rem 2rem; background: #FFF6EE; color: #2A1E22; font: 18px/1.6 "Plus Jakarta Sans", sans-serif; }
+    h1 { margin: 0; font-size: 32px; line-height: 1.25; }
+    h2 { font-size: 27px; line-height: 1.3; }
+    p { margin: .6rem 0 1rem; }
+    a { color: #8E2C55; font-weight: 700; }
+    .app-header { min-height: 5.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; }
+    .brand svg { width: 2rem; height: 2rem; color: #8E2C55; }
+    .card { background: #fff; border-radius: 24px; padding: clamp(1.1rem, 4vw, 1.6rem); box-shadow: 0 2px 0 #F1E2D6; }
+    button { font: inherit; min-height: 56px; border-radius: 16px; padding: .75rem 1rem; cursor: pointer; }
+    .primary { background: #8E2C55; color: #fff; border: 0; font-weight: 700; }
+    .size-button { background: #fff; color: #5E4A50; border: 2px solid #DCCBC1; font-weight: 700; }
+    .error { color: #8E2C55; font-weight: 700; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #2F6B45; outline-offset: 3px; }
+    body.large-text { font-size: 21px; }
+    body.large-text h1 { font-size: 36px; }
+    body.large-text h2 { font-size: 31px; }
   </style>
 </head>
 <body>
-  <main>
+  <header class="app-header">
+    <div class="brand" aria-label="MedSync">
+      <svg viewBox="0 0 32 32" role="img" aria-label="Pill icon" xmlns="http://www.w3.org/2000/svg">
+        <g transform="rotate(-42 16 16)" fill="none" stroke="currentColor" stroke-width="3"><rect x="5" y="10" width="22" height="12" rx="6"/><path d="M16 10v12"/></g>
+      </svg>
+      <h1>MedSync</h1>
+    </div>
+    <button id="text-size-toggle" class="size-button" type="button" aria-pressed="false" aria-label="Use larger text">A A</button>
+  </header>
+  <main class="card">
     <h1>Choose a patient</h1>
     <p>Search the SMART sandbox and pick one sample patient. This app then signs in as that person.</p>
-    <p><button id="browse" type="button">Browse patients</button></p>
+    <p><button id="browse" class="primary" type="button">Browse patients</button></p>
     <p id="status"></p>
     <p id="error" class="error"></p>
     <p><a href="../">Back to the app</a></p>
@@ -127,6 +154,22 @@
     function showError(message) {
       document.getElementById("error").textContent = message;
     }
+  </script>
+  <script>
+    // Restores and saves the larger text choice without failing when storage is unavailable.
+    (function () {
+      var button = document.getElementById("text-size-toggle");
+      var enabled = false;
+      try { enabled = localStorage.getItem("medsync-large-text") === "true"; } catch (error) {}
+      document.body.classList.toggle("large-text", enabled);
+      button.setAttribute("aria-pressed", String(enabled));
+      button.addEventListener("click", function () {
+        enabled = !enabled;
+        document.body.classList.toggle("large-text", enabled);
+        button.setAttribute("aria-pressed", String(enabled));
+        try { localStorage.setItem("medsync-large-text", String(enabled)); } catch (error) {}
+      });
+    })();
   </script>
 </body>
 </html>
