@@ -6,9 +6,6 @@
   <title>MedSync</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600,0,1;1,9..144,500,0,1&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root { color-scheme: light; --icon-soft: #F7E1DA; --accent-orange: #F0905C; --accent-mustard: #D2BD45; --accent-sage: #8A9E9B; }
     * { box-sizing: border-box; }
@@ -308,6 +305,12 @@
     body.app-mode .hero p, body.app-mode .ring-label span { color: #4E605F; }
     body.app-mode .ring-bg { stroke: #EEF2F1; }
     body.app-mode .ring-label strong { color: #2F4F57; }
+
+    /* ---------- System font (San Francisco on Apple devices, like Apple Health) ---------- */
+    body, button, input, select, textarea, h1, h2, h3, .welcome-title, .welcome-title em, .brand-name, .doc-text strong, .share-lead, .badge { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; }
+    h1, h2, h3, .welcome-title, .panel-title, .hello h2, .doc-text strong, .share-lead { font-weight: 700 !important; letter-spacing: -.02em; }
+    .welcome-title em { font-style: italic; font-weight: 700 !important; }
+    .app-header { padding-top: calc(1rem + env(safe-area-inset-top)); min-height: 5.6rem; }
   </style>
 </head>
 <body class="welcome-mode">
@@ -330,38 +333,34 @@
   <main>
     <section id="signed-out" class="welcome-screen" aria-labelledby="welcome-heading">
       <div class="welcome-copy">
-        <div class="welcome-art"><svg class="illo" viewBox="0 0 280 260" role="img" aria-label="A clinician holding a phone that shows a medicine checklist">
+        <div class="welcome-art"><svg class="illo" viewBox="0 0 280 260" role="img" aria-label="A clinician holding a phone with a medicine checklist">
   <defs><clipPath id="cl"><circle cx="140" cy="136" r="112"/></clipPath></defs>
   <circle cx="140" cy="136" r="112" fill="#FBF7E8"/>
   <g clip-path="url(#cl)">
-    <path d="M98 262 L102 128 C104 106 118 96 132 94 L148 94 C162 96 176 106 178 128 L182 262 Z" fill="#FFFFFF" stroke="#DCD6BC" stroke-width="2"/>
-    <path d="M131 94 L140 122 L149 94 Z" fill="#3D6B5E"/>
-    <path d="M131 95 L140 150 M149 95 L140 150" stroke="#DCD6BC" stroke-width="2" fill="none"/>
-    <path d="M140 150 V262" stroke="#E8E2C8" stroke-width="2"/>
-    <rect x="113" y="132" width="15" height="19" rx="3" fill="#E3EAE8"/><rect x="116" y="136" width="9" height="3" rx="1.5" fill="#8A9E9B"/>
-    <rect x="151" y="168" width="18" height="14" rx="3" fill="none" stroke="#DCD6BC" stroke-width="2"/>
-    <path d="M155 168 V160 M160 168 V158" stroke="#F0905C" stroke-width="2.5" stroke-linecap="round"/><path d="M165 168 V161" stroke="#2F4F57" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M110 110 C100 132 97 168 99 206 L112 207 C111 172 113 142 120 120 Z" fill="#FFFFFF" stroke="#DCD6BC" stroke-width="2"/>
-    <circle cx="105" cy="211" r="7.5" fill="#B9785A"/>
+    <path d="M100 112 C94 70 118 56 140 56 C164 56 188 70 180 112 C184 142 178 162 168 170 L112 170 C102 162 96 142 100 112 Z" fill="#2A2523"/>
+    <path d="M36 272 C40 214 76 186 116 178 L164 178 C204 186 240 214 244 272 Z" fill="#FFFFFF" stroke="#E3DDC8" stroke-width="2.5"/>
+    <path d="M118 178 Q140 220 162 178 Z" fill="#3D6B5E"/>
+    <path d="M117 179 C125 200 131 220 135 250 M163 179 C155 200 149 220 145 250" stroke="#E3DDC8" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M126 140 C127 160 124 172 118 179 Q140 196 162 179 C156 172 153 160 154 140 Z" fill="#B9785A"/>
+    <path d="M126 146 Q140 158 154 146 L154 140 Q140 152 126 140 Z" fill="#A3654A"/>
+    <ellipse cx="111" cy="112" rx="5" ry="8" fill="#AD6F52"/><ellipse cx="169" cy="112" rx="5" ry="8" fill="#AD6F52"/>
+    <ellipse cx="140" cy="108" rx="29" ry="35" fill="#B9785A"/>
+    <path d="M110 104 C108 76 124 64 142 64 C160 64 174 76 171 100 C164 90 154 84 142 84 C132 92 120 98 110 104 Z" fill="#2A2523"/>
+    <path d="M122 182 C116 206 124 226 140 230 C156 226 164 206 158 182" stroke="#8A9E9B" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="140" cy="232" r="7" fill="#8A9E9B"/><circle cx="140" cy="232" r="3" fill="#E3EAE8"/>
+    <g transform="rotate(-8 186 222)">
+      <rect x="164" y="190" width="46" height="74" rx="10" fill="#2F4F57"/>
+      <rect x="169" y="197" width="36" height="60" rx="6" fill="#FFFFFF"/>
+      <circle cx="177" cy="209" r="3.2" fill="#E0834F"/><rect x="183" y="207.4" width="16" height="3.2" rx="1.6" fill="#C9D8D3"/>
+      <circle cx="177" cy="221" r="3.2" fill="#8A9E9B"/><rect x="183" y="219.4" width="13" height="3.2" rx="1.6" fill="#C9D8D3"/>
+      <circle cx="177" cy="233" r="3.2" fill="#D2BD45"/><rect x="183" y="231.4" width="15" height="3.2" rx="1.6" fill="#C9D8D3"/>
+    </g>
+    <path d="M158 236 C156 222 162 214 170 214 C176 214 178 220 176 226 L172 246 C166 250 160 246 158 236 Z" fill="#B9785A"/>
   </g>
-  <rect x="133" y="78" width="14" height="18" rx="5" fill="#A8694D"/>
-  <ellipse cx="140" cy="60" rx="20" ry="23" fill="#B9785A"/>
-  <circle cx="140" cy="31" r="10" fill="#2A2523"/>
-  <path d="M119 63 C116 41 128 35 140 35 C153 35 164 41 161 63 C158 53 150 47 140 47 C130 47 122 53 119 63 Z" fill="#2A2523"/>
-  <path d="M170 106 C184 114 192 134 194 152 L182 156 C178 140 172 126 164 118 Z" fill="#FFFFFF" stroke="#DCD6BC" stroke-width="2"/>
-  <g transform="rotate(10 204 150)">
-    <rect x="186" y="112" width="40" height="70" rx="9" fill="#2F4F57"/>
-    <rect x="190" y="119" width="32" height="56" rx="6" fill="#FFFFFF"/>
-    <circle cx="197" cy="130" r="3" fill="#E0834F"/><rect x="202" y="128.5" width="14" height="3" rx="1.5" fill="#C9D8D3"/>
-    <circle cx="197" cy="142" r="3" fill="#8A9E9B"/><rect x="202" y="140.5" width="12" height="3" rx="1.5" fill="#C9D8D3"/>
-    <circle cx="197" cy="154" r="3" fill="#D2BD45"/><rect x="202" y="152.5" width="13" height="3" rx="1.5" fill="#C9D8D3"/>
-    <rect x="194" y="163" width="24" height="7" rx="3.5" fill="#2F4F57"/>
-  </g>
-  <circle cx="189" cy="158" r="8" fill="#B9785A"/>
-  <circle cx="232" cy="108" r="13" fill="#3D6B5E"/><path d="M226 108l4 4 8-8.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <g transform="rotate(-35 58 92)"><rect x="40" y="84" width="36" height="16" rx="8" fill="#FFFFFF" stroke="#2F4F57" stroke-width="2.5"/><path d="M58 85.2h10a6.8 6.8 0 0 1 0 13.6H58z" fill="#F0905C"/></g>
-  <path d="M60 150v10M55 155h10" stroke="#D2BD45" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="226" cy="196" r="7" fill="#F7E1DA"/>
+  <circle cx="234" cy="104" r="14" fill="#3D6B5E"/><path d="M227.5 104l4.5 4.5 8.5-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-35 52 96)"><rect x="34" y="88" width="36" height="16" rx="8" fill="#FFFFFF" stroke="#2F4F57" stroke-width="2.5"/><path d="M52 89.2h10a6.8 6.8 0 0 1 0 13.6H52z" fill="#F0905C"/></g>
+  <path d="M48 162v10M43 167h10" stroke="#D2BD45" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="232" cy="196" r="7" fill="#F7E1DA"/>
 </svg></div>
         <h2 id="welcome-heading" class="welcome-title">All your medicines, in <em>one list.</em></h2>
         <p class="welcome-sentence">Your clinic sets you up in a minute. Then share one up-to-date list with every doctor you see.</p>
