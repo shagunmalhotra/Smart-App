@@ -3,83 +3,166 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My patient record | SMART Patient App</title>
+  <title>MedSync</title>
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 58rem; line-height: 1.55; padding: 1.5rem 1rem 3rem; color: #18212f; background: #f5f7fa; }
-    main { background: #fff; border: 1px solid #d6dce5; border-radius: 1rem; padding: clamp(1rem, 4vw, 2rem); }
-    h1 { font-size: clamp(1.7rem, 5vw, 2.25rem); margin-top: 0; }
-    h2 { font-size: 1.15rem; margin: 1.5rem 0 0.6rem; }
-    #identity { font-size: 1.08rem; }
-    .measurements { margin: 0; border-top: 1px solid #d6dce5; }
-    .measurement { display: grid; grid-template-columns: minmax(8rem, 1fr) 2fr; gap: 0.75rem; padding: 0.9rem 0; border-bottom: 1px solid #d6dce5; }
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto; max-width: 48rem; min-height: 100vh; padding: 0 1rem 6.5rem;
+      background: #FFF6EE; color: #2A1E22;
+      font-family: "Plus Jakarta Sans", sans-serif; font-size: 18px; line-height: 1.6;
+    }
+    button, textarea { font: inherit; }
+    h1, h2, h3 { line-height: 1.25; color: #2A1E22; }
+    h1 { font-size: 32px; margin: 0; font-weight: 700; }
+    h2 { font-size: 27px; margin: 0 0 1rem; }
+    h3 { font-size: 22px; margin: 0 0 .5rem; }
+    p { margin: .5rem 0 1rem; }
+    .app-header { min-height: 5.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; }
+    .brand svg { width: 2rem; height: 2rem; color: #8E2C55; flex: none; }
+    .text-size-button, .tab-button, .primary-button, .secondary-button {
+      min-height: 56px; border-radius: 16px; padding: .75rem 1rem; font-weight: 700; cursor: pointer;
+    }
+    .text-size-button, .secondary-button { background: #fff; color: #5E4A50; border: 2px solid #DCCBC1; }
+    .text-size-button { font-size: 20px; min-width: 64px; }
+    .primary-button { border: 0; background: #8E2C55; color: #fff; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 3px solid #2F6B45; outline-offset: 3px; }
+    a { color: #8E2C55; font-weight: 700; }
+    .card { background: #fff; border-radius: 24px; padding: clamp(1.1rem, 4vw, 1.6rem); margin: 1rem 0; box-shadow: 0 2px 0 #F1E2D6; }
+    .secondary-text, .muted { color: #5E4A50; }
+    .identity { margin: .2rem 0 0; color: #5E4A50; }
+    .medication-list, .summary-list { padding-left: 1.3rem; margin: .25rem 0 0; }
+    .medication-list li, .summary-list li { margin: .4rem 0; }
+    .checkin-button { margin-top: .75rem; }
+    .fine-print { color: #5E4A50; margin: .5rem 0 0; font-size: 16px; }
+    .check-card { background: #FFF1D6; color: #5A3205; }
+    .check-card h2, .check-card h3 { color: #5A3205; }
+    .success { color: #2F6B45; font-weight: 700; }
+    .error { color: #8E2C55; font-weight: 700; }
+    .section-panel[hidden], [hidden] { display: none !important; }
+    .tab-panel { padding-bottom: 1rem; }
+    .bottom-nav {
+      position: fixed; z-index: 2; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid #F1E2D6; display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: .5rem; padding: .5rem max(1rem, calc((100vw - 48rem) / 2 + 1rem)) calc(.5rem + env(safe-area-inset-bottom));
+    }
+    .tab-button { background: #fff; border: 2px solid transparent; color: #5E4A50; font-size: 16px; }
+    .tab-button[aria-current="page"] { border-color: #8E2C55; color: #8E2C55; background: #FFF6EE; }
+    .measurements { margin: 0; border-top: 1px solid #F1E2D6; }
+    .measurement { display: grid; grid-template-columns: minmax(8rem, 1fr) 2fr; gap: .75rem; padding: .9rem 0; border-bottom: 1px solid #F1E2D6; }
     .measurement dt { font-weight: 700; }
     .measurement dd { margin: 0; }
-    @media (max-width: 32rem) { .measurement { grid-template-columns: 1fr; gap: 0.2rem; } }
-    section { margin-top: 1.5rem; }
-    ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
-    button, textarea { font: inherit; }
-    textarea { width: 100%; min-height: 6rem; }
-    .error { color: #8a1f1f; }
-    .muted { color: #444; }
-    #qr { display: none; margin-top: 0.75rem; }
+    details { margin-top: 1rem; }
+    details > summary { font-size: 22px; font-weight: 700; cursor: pointer; padding: 1rem 0; }
+    textarea { width: 100%; min-height: 6rem; border: 2px solid #DCCBC1; border-radius: 12px; padding: .75rem; }
+    #qr { display: none; margin-top: .75rem; }
+    .tab-panel > .card:first-child { margin-top: .25rem; }
+    body.large-text { font-size: 21px; }
+    body.large-text h1 { font-size: 36px; }
+    body.large-text h2 { font-size: 31px; }
+    body.large-text h3, body.large-text details > summary { font-size: 25px; }
+    body.large-text .fine-print, body.large-text .tab-button { font-size: 19px; }
+    @media (max-width: 32rem) {
+      body { padding-left: .8rem; padding-right: .8rem; }
+      .measurement { grid-template-columns: 1fr; gap: .2rem; }
+      .card { border-radius: 24px; }
+    }
   </style>
 </head>
 <body>
+  <header class="app-header">
+    <div class="brand" aria-label="MedSync">
+      <svg viewBox="0 0 32 32" role="img" aria-label="Pill icon" xmlns="http://www.w3.org/2000/svg">
+        <g transform="rotate(-42 16 16)" fill="none" stroke="currentColor" stroke-width="3">
+          <rect x="5" y="10" width="22" height="12" rx="6"/>
+          <path d="M16 10v12"/>
+        </g>
+      </svg>
+      <h1>MedSync</h1>
+    </div>
+    <button id="text-size-toggle" class="text-size-button" type="button" aria-pressed="false" aria-label="Use larger text">A A</button>
+  </header>
   <main>
-    <h1>My patient record</h1>
-
-    <section id="signed-out">
-      <p>Sign in as the patient. This app builds an International Patient Summary from your sandbox record, then a SMART Health Link you can scan.</p>
-      <ul>
-        <li><a href="./launch/launch.html">Sign in</a></li>
-        <li><a href="./health.html">Health check</a></li>
-      </ul>
+    <section id="signed-out" class="card">
+      <h2>Welcome to MedSync</h2>
+      <p>Your health information, together in one place.</p>
+      <p><a href="./launch/launch.html">Sign in</a></p>
+      <p><a href="./health.html">Health check</a></p>
     </section>
 
     <section id="record" hidden>
-      <section aria-labelledby="patient-heading">
-        <h2 id="patient-heading">Patient</h2>
-        <p id="identity"></p>
+      <section id="home-panel" class="tab-panel" aria-labelledby="greeting">
+        <div class="card">
+          <h2 id="greeting">Good day</h2>
+          <p id="identity" class="identity"></p>
+        </div>
+        <section class="card" aria-labelledby="todays-medicines-heading">
+          <h2 id="todays-medicines-heading">Today’s medicines</h2>
+          <ul id="active-medications" class="medication-list"></ul>
+          <p id="medications-empty" class="secondary-text" hidden>No active medicines are listed.</p>
+          <button id="checkin-button" class="secondary-button checkin-button" type="button" aria-pressed="false">I took them</button>
+          <p class="fine-print">Optional. Skipping a day is fine.</p>
+          <p id="checkin-status" class="success" role="status" aria-live="polite"></p>
+        </section>
+        <section id="things-to-check" class="card check-card" aria-labelledby="things-to-check-heading" hidden>
+          <h2 id="things-to-check-heading">Things to check</h2>
+        </section>
+        <button id="doctor-share-link" class="card" type="button" style="width:100%;text-align:left;border:0;font:inherit;cursor:pointer">
+          <h2>Seeing a doctor?</h2>
+          <p class="secondary-text">Bring your health summary with you. Open Share to create a health link.</p>
+          <span class="primary-button" style="display:inline-flex;align-items:center">Go to Share</span>
+        </button>
+
+        <details class="card" id="full-summary">
+          <summary>Full health summary</summary>
+          <section aria-labelledby="recent-results-heading">
+            <h2 id="recent-results-heading">Recent results</h2>
+            <p id="observation-status" class="secondary-text" role="status" aria-live="polite">Loading recent results…</p>
+            <dl class="measurements">
+              <div class="measurement"><dt>Height</dt><dd id="height-result">Loading…</dd></div>
+              <div class="measurement"><dt>Blood pressure</dt><dd id="blood-pressure-result">Loading…</dd></div>
+              <div class="measurement"><dt>HDL</dt><dd id="hdl-result">Loading…</dd></div>
+              <div class="measurement"><dt>LDL</dt><dd id="ldl-result">Loading…</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="problems-heading"><h2 id="problems-heading">Problems</h2><ul id="problems" class="summary-list"></ul></section>
+          <section aria-labelledby="allergies-heading"><h2 id="allergies-heading">Allergies</h2><ul id="allergies" class="summary-list"></ul></section>
+          <section aria-labelledby="medications-heading"><h2 id="medications-heading">Medications</h2><ul id="medications" class="summary-list"></ul></section>
+          <section aria-labelledby="immunizations-heading"><h2 id="immunizations-heading">Immunizations</h2><ul id="immunizations" class="summary-list"></ul></section>
+          <section aria-labelledby="results-heading"><h2 id="results-heading">Results</h2><ul id="results" class="summary-list"></ul></section>
+        </details>
+        <p><a href="./" id="sign-out">Sign out</a></p>
       </section>
 
-      <section aria-labelledby="recent-results-heading">
-        <h2 id="recent-results-heading">Recent results</h2>
-        <p id="observation-status" role="status" aria-live="polite">Loading recent results…</p>
-        <dl class="measurements">
-          <div class="measurement"><dt>Height</dt><dd id="height-result">Loading…</dd></div>
-          <div class="measurement"><dt>Blood pressure</dt><dd id="blood-pressure-result">Loading…</dd></div>
-          <div class="measurement"><dt>HDL</dt><dd id="hdl-result">Loading…</dd></div>
-          <div class="measurement"><dt>LDL</dt><dd id="ldl-result">Loading…</dd></div>
-        </dl>
+      <section id="checkin-panel" class="tab-panel" aria-labelledby="checkin-heading" hidden>
+        <div class="card"><h2 id="checkin-heading">Check-in</h2><p>Coming soon</p></div>
       </section>
 
-      <h2>Problems</h2>
-      <ul id="problems"></ul>
-      <h2>Allergies</h2>
-      <ul id="allergies"></ul>
-      <h2>Medications</h2>
-      <ul id="medications"></ul>
-      <h2>Immunizations</h2>
-      <ul id="immunizations"></ul>
-      <h2>Results</h2>
-      <ul id="results"></ul>
-
-      <section>
-        <h2>SMART Health Link</h2>
-        <p class="muted">Creates a SMART Health Link and hosts the encrypted summary on the public SHL demo server so you can scan right away.</p>
-        <p><button id="share" type="button">Create health link</button></p>
-        <p id="share-status" class="muted"></p>
-        <textarea id="share-link" hidden readonly></textarea>
-        <p id="qr" aria-label="QR code for the SMART Health Link"></p>
+      <section id="share-panel" class="tab-panel" aria-labelledby="share-heading" hidden>
+        <div class="card">
+          <h2 id="share-heading">Share your summary</h2>
+          <p class="secondary-text">Create a SMART Health Link to share your encrypted International Patient Summary with your care team.</p>
+          <button id="share" class="primary-button" type="button">Create health link</button>
+          <p id="share-status" class="secondary-text" role="status" aria-live="polite"></p>
+          <label for="share-link">Health link</label>
+          <textarea id="share-link" hidden readonly></textarea>
+          <p id="qr" aria-label="QR code for the SMART Health Link"></p>
+        </div>
       </section>
-
-      <p><a href="./" id="sign-out">Sign out</a></p>
     </section>
-
-    <p id="error" class="error" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
   </main>
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Main navigation" hidden>
+    <button class="tab-button" type="button" data-tab="home" aria-current="page">Home</button>
+    <button class="tab-button" type="button" data-tab="checkin">Check-in</button>
+    <button class="tab-button" type="button" data-tab="share">Share</button>
+  </nav>
   <script>
     var params = new URLSearchParams(location.search);
     var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
@@ -174,81 +257,9 @@
       fillList("immunizations", data.immunizations, function (item) { return codeText(item.vaccineCode); });
       fillList("results", data.results, resultLine);
       showRequestedObservations(data.requestedObservations, data.observationReadError);
-      showRequestedObservations(data.requestedObservations, data.observationReadError);
     }
 
     // Selects the newest matching observation by effectiveDateTime or issued, reads valueQuantity and units, and shows four labeled rows.
-    function showRequestedObservations(items, failed) {
-      var config = {
-        height: { code: "8302-2", node: "height-result" },
-        hdl: { code: "2085-9", node: "hdl-result" },
-        ldl: { code: "13457-7", node: "ldl-result" }
-      };
-      var any = (items || []).length > 0;
-      Object.keys(config).forEach(function (key) {
-        var observation = newestObservation(items || [], config[key].code);
-        document.getElementById(config[key].node).textContent = observation ? quantityText(observation.valueQuantity, observation) : "Not recorded";
-      });
-      var pressurePanel = newestObservation(items || [], "85354-9");
-      var systolic = pressurePanel && newestComponent(pressurePanel, "8480-6");
-      var diastolic = pressurePanel && newestComponent(pressurePanel, "8462-4");
-      if (!pressurePanel) {
-        systolic = newestObservation(items || [], "8480-6");
-        diastolic = newestObservation(items || [], "8462-4");
-      }
-      var pressureNode = document.getElementById("blood-pressure-result");
-      if (systolic && diastolic && systolic.valueQuantity && systolic.valueQuantity.value != null && diastolic.valueQuantity && diastolic.valueQuantity.value != null) {
-        var pressureUnit = systolic.valueQuantity.unit || diastolic.valueQuantity.unit || "";
-        pressureNode.textContent = systolic.valueQuantity.value + "/" + diastolic.valueQuantity.value + (pressureUnit ? " " + pressureUnit : "") + resultDate(pressurePanel || systolic);
-      } else { pressureNode.textContent = "Not recorded"; }
-      var status = document.getElementById("observation-status");
-      if (failed) status.textContent = "Recent results could not be loaded. Patient identity and the rest of the record are still available.";
-      else if (!any) status.textContent = "The sandbox patient has no matching observations.";
-      else status.textContent = "Most recent available values are shown.";
-    }
-
-    // Finds the newest resource carrying the requested LOINC code using effectiveDateTime or issued.
-    function newestObservation(items, code) {
-      return (items || []).filter(function (item) { return observationHasCode(item, code); }).sort(function (a, b) { return observationTime(b) - observationTime(a); })[0] || null;
-    }
-
-    // Reads a blood pressure component by its LOINC code from the panel.
-    function newestComponent(panel, code) {
-      return panel && Array.isArray(panel.component) ? panel.component.filter(function (item) { return observationHasCode(item, code); })[0] || null : null;
-    }
-
-    // Checks the Observation code or a component code for the requested LOINC value.
-    function observationHasCode(resource, code) {
-      var codes = [];
-      if (resource && resource.code && Array.isArray(resource.code.coding)) codes = codes.concat(resource.code.coding);
-      (resource && Array.isArray(resource.component) ? resource.component : []).forEach(function (component) {
-        if (component.code && Array.isArray(component.code.coding)) codes = codes.concat(component.code.coding);
-      });
-      return codes.some(function (coding) { return coding.code === code; });
-    }
-
-    // Reads the observation date and uses issued when effectiveDateTime is absent.
-    function observationTime(resource) {
-      var value = resource && resource.effectiveDateTime || resource && resource.issued;
-      var time = value ? Date.parse(value) : 0;
-      return isNaN(time) ? 0 : time;
-    }
-
-    // Formats a valueQuantity number and unit, then appends the available result date.
-    function quantityText(quantity, resource) {
-      if (!quantity || quantity.value == null) return "Not recorded";
-      return quantity.value + (quantity.unit ? " " + quantity.unit : "") + resultDate(resource);
-    }
-
-    // Reads effectiveDateTime or issued and displays a date when either is available.
-    function resultDate(resource) {
-      var value = resource && resource.effectiveDateTime || resource && resource.issued;
-      if (!value) return "";
-      var date = new Date(value);
-      return isNaN(date.getTime()) ? "" : " · " + date.toLocaleDateString();
-    }
-
-    // Selects the latest matching observations and displays quantity, unit, and date for each requested row.
     function showRequestedObservations(items, failed) {
       var codes = { "height-result": "8302-2", "hdl-result": "2085-9", "ldl-result": "13457-7" };
       var any = (items || []).length > 0;
@@ -272,39 +283,40 @@
       else status.textContent = "Most recent available values are shown.";
     }
 
-    // Selects the most recent resource by effectiveDateTime or issued that carries a requested LOINC code.
+    // Finds the most recent resource carrying the requested LOINC code by effectiveDateTime or issued.
     function newestObservation(items, code) {
       return (items || []).filter(function (item) { return observationHasCode(item, code); }).sort(function (a, b) { return observationTime(b) - observationTime(a); })[0] || null;
     }
 
-    // Reads the coded blood pressure component from a panel.
+    // Reads the matching blood pressure component from a panel.
     function newestComponent(panel, code) {
       return panel && Array.isArray(panel.component) ? panel.component.filter(function (item) { return observationHasCode(item, code); })[0] || null : null;
     }
 
-    // Checks the Observation or component coding for the requested LOINC value.
+    // Checks Observation and component codings for the requested LOINC code.
     function observationHasCode(resource, code) {
-      var found = resource && resource.code && Array.isArray(resource.code.coding) && resource.code.coding.some(function (coding) { return coding.code === code; });
-      if (found) return true;
-      return (resource && Array.isArray(resource.component) ? resource.component : []).some(function (component) {
-        return component.code && Array.isArray(component.code.coding) && component.code.coding.some(function (coding) { return coding.code === code; });
+      var codes = [];
+      if (resource && resource.code && Array.isArray(resource.code.coding)) codes = codes.concat(resource.code.coding);
+      (resource && Array.isArray(resource.component) ? resource.component : []).forEach(function (component) {
+        if (component.code && Array.isArray(component.code.coding)) codes = codes.concat(component.code.coding);
       });
+      return codes.some(function (coding) { return coding.code === code; });
     }
 
-    // Reads effectiveDateTime, falling back to issued, to compare observation recency.
+    // Reads effectiveDateTime or issued to compare how recent observations are.
     function observationTime(resource) {
       var value = resource && (resource.effectiveDateTime || resource.issued);
       var time = value ? Date.parse(value) : 0;
       return isNaN(time) ? 0 : time;
     }
 
-    // Formats a quantity value and unit, then adds a date when present.
+    // Formats valueQuantity value and unit and adds a result date when present.
     function quantityText(quantity, resource) {
       if (!quantity || quantity.value == null) return "Not recorded";
       return quantity.value + (quantity.unit ? " " + quantity.unit : "") + resultDate(resource);
     }
 
-    // Reads effectiveDateTime or issued and shows the observation date when available.
+    // Reads effectiveDateTime or issued and displays a date when available.
     function resultDate(resource) {
       var value = resource && (resource.effectiveDateTime || resource.issued);
       if (!value) return "";
