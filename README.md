@@ -241,7 +241,7 @@ MedSync only reads, so it asks for no write scopes.
 
 - **Simulated setup:** the clinic QR scan and texted code are simulated. A real version needs the clinic's system to issue setup codes and send texts.
 - **Device-only storage:** ticks and corrections are saved only on the device (browser local storage). They aren't sent to the clinic yet.
-- **One FHIR server:** MedSync connects to one clinic at a time. Doctors on different systems would each need to be connected.
+- **One FHIR server:** MedSync connects to one clinic at a time. Connecting several clinics is planned (see Real-world rollout and next steps).
 - **Limited sandbox data:** for example, there are no pharmacy dispensing records and no clinic notes for the test patient.
 - **Dose times are estimates:** dose times are suggestions from the prescription's frequency unless the prescription gives exact times.
 - **Sandbox login skipped:** the sandbox's own patient login is skipped for the demo because the patient is linked by the clinic QR. A real clinic would use its own patient login.
@@ -280,6 +280,51 @@ MedSync only reads, so it asks for no write scopes.
 - An optional passcode.
 - Letting the patient choose what to include.
 - Importing the shared list directly into the receiving doctor's EHR.
+
+---
+
+## Real-world rollout and next steps
+
+These are plans, not features of the current demo.
+
+**How a patient gets access**
+
+- **Invite at a visit:** during a visit, clinic staff tap "Invite to MedSync" in the patient's chart. A QR code holds the clinic's FHIR server address and a one-time setup code linked to the patient's record.
+- **Scan and confirm:** the patient downloads MedSync and scans the code. A one-time code is texted to the phone number already in the chart, which confirms it's the patient without creating another password.
+- **Sign in at the clinic:** the patient signs in on the clinic's own login page (their patient-portal account) and approves MedSync's read-only access. MedSync never sees that password.
+
+**How a clinic connects**
+
+- **Register once:** the clinic, or the health system that runs its EHR, registers MedSync once as a SMART app. That gives MedSync a client ID and sets the approved redirect address and read-only scopes.
+- **Share the FHIR address:** the clinic publishes its FHIR server address.
+- **Setup, not custom building:** in the US, certified EHRs are already required to support SMART patient access, so connecting is mainly configuration.
+
+**Connecting more clinics**
+
+- **Adding a clinic:** the patient taps "Add another clinic" and scans that clinic's QR code, or picks it from a published list of SMART endpoints (the SMART "User-access Brands and Endpoints" standard).
+- **One connection per clinic:** each clinic is its own SMART sign-in, with its own access token. MedSync would request `offline_access` to get a refresh token for each one, so the patient stays connected.
+- **Combining the lists:** MedSync pulls MedicationRequests from every connected clinic, matches the same medicine across clinics by its RxNorm code, and labels each medicine with where it came from.
+- **Flagging conflicts:** it flags conflicts instead of resolving them. Examples are the same medicine at two doses, a medicine stopped at one clinic but active at another, or two medicines that do the same job. The patient reviews these with their doctor.
+- **Clinics without SMART:** they can give the patient a SMART Health Link or IPS summary to import.
+
+**Pilot: a diabetes clinic**
+
+- **Why diabetes:** people with type 2 diabetes often take several medicines at once (for blood sugar, blood pressure and cholesterol). They also see several clinicians, for example a family doctor, an endocrinologist, and eye and kidney specialists.
+- **High stakes:** doses change often, and errors with medicines like insulin can cause dangerously low blood sugar.
+- **Easy to measure:** patients return about every three months, so results are easy to track. The pilot would measure:
+  - medication mismatches found per visit,
+  - time spent on intake,
+  - how many patients set up MedSync and share their list,
+  - whether patients feel they understand their medicines.
+
+**Next steps**
+
+1. Test the design with older patients and clinic staff.
+2. Connect to a real EHR vendor's developer sandbox.
+3. Send patient corrections back to the clinic as FHIR resources (for example Task or Communication) instead of saving them only on the device.
+4. Stay signed in with refresh tokens and Face ID or a PIN, and add reminders and app-store packaging.
+5. Connect several clinics and combine their lists, as described above.
+6. Run the diabetes clinic pilot.
 
 ---
 
