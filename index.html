@@ -252,9 +252,65 @@
     .tab-button svg { width: 22px; height: 22px; }
     .tab-button[aria-current="page"] { background: #2F4F57; color: #fff; border: 0; }
     @media (prefers-reduced-motion: reduce) { .ring-fill, .quick, .med-toggle, .med-toggle .tick { transition: none; } }
+
+    /* ---------- Calmer home + centred welcome ---------- */
+    .welcome-screen { min-height: calc(100svh - 4.8rem); justify-content: center; padding-bottom: 1.5rem; }
+    .welcome-copy { flex: none; }
+    .welcome-actions { margin-top: 0 !important; padding-top: 1.6rem !important; }
+    .welcome-art { width: min(280px, 78vw); margin: 0 auto 1.2rem; }
+    .welcome-art .illo { width: 100%; height: auto; display: block; }
+    .qr-start { border-radius: 999px !important; box-shadow: 0 10px 24px rgba(47,79,87,.25); }
+    .welcome-footer { margin-top: 1.6rem; }
+    @media (max-width: 32rem) { .welcome-screen { min-height: calc(100svh - 4.8rem); } .welcome-actions { padding-bottom: 0 !important; } }
+    .notice { width: 100%; display: flex; align-items: center; gap: .9rem; margin: 0 0 1.3rem; padding: .9rem 1rem; border: 0; border-radius: 22px; text-align: left; cursor: pointer; font: inherit; color: #5A2A0E;
+      background: linear-gradient(135deg, #FCE4D4, #F9EBDC); box-shadow: 0 1px 2px rgba(31,52,57,.05); }
+    .notice-text { flex: 1; display: flex; flex-direction: column; }
+    .notice-text strong { font-size: 17px; }
+    .notice-text span { font-size: 14px; color: #7A3410; }
+    .doctor-card { width: 100%; display: flex; align-items: center; gap: .9rem; margin: 1.4rem 0 1rem; padding: 1rem 1.1rem; border: 0; border-radius: 26px; text-align: left; cursor: pointer; font: inherit; color: #1F3439;
+      background: #fff; box-shadow: 0 1px 2px rgba(31,52,57,.06), 0 8px 24px rgba(31,52,57,.07); transition: transform .15s ease; }
+    .doctor-card:active { transform: scale(.98); }
+    .doc-illo { flex: none; width: 104px; height: auto; }
+    .doc-text { display: flex; flex-direction: column; gap: .15rem; }
+    .doc-text strong { font: 600 21px/1.25 "Fraunces", Georgia, serif; }
+    .doc-text > span { color: #4E605F; font-size: 15px; }
+    .doc-text .doc-cta { align-self: flex-start; margin-top: .5rem; padding: .4rem .9rem; border-radius: 999px; background: #2F4F57; color: #fff; font-weight: 700; font-size: 14px; }
+
+    /* ---------- Bold theme: full-colour welcome, teal header band in the app ---------- */
+    body.welcome-mode { background: radial-gradient(140% 90% at 100% 0%, #4C7A6E 0%, #2F4F57 45%, #24414A 100%) fixed; color: #fff; overflow-x: hidden; }
+    body.welcome-mode::before, body.welcome-mode::after { content: ""; position: fixed; z-index: -1; border-radius: 50%; background: rgba(255,255,255,.06); }
+    body.welcome-mode::before { width: 420px; height: 420px; right: -160px; top: -120px; }
+    body.welcome-mode::after { width: 300px; height: 300px; left: -140px; bottom: -80px; }
+    body.welcome-mode .logo-square, body.app-mode .logo-square { background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
+    body.welcome-mode .brand-med, body.app-mode .brand-med { color: #fff; }
+    body.welcome-mode .brand-sync, body.app-mode .brand-sync { color: #F7B48A; }
+    body.welcome-mode .text-size-button, body.app-mode .text-size-button { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.35); }
+    body.welcome-mode .welcome-art { background: transparent; width: min(270px, 72vw); display: grid; place-items: center; padding: 0; filter: drop-shadow(0 18px 30px rgba(0,0,0,.22)); }
+    body.welcome-mode .welcome-title { color: #fff; }
+    body.welcome-mode .welcome-title em { color: #F7B48A; }
+    body.welcome-mode .welcome-sentence, body.welcome-mode .setup-hint, body.welcome-mode .welcome-footer { color: #DCE7E4; }
+    body.welcome-mode .welcome-footer a { color: #fff; }
+    body.welcome-mode .qr-start { background: #fff !important; color: #2F4F57 !important; box-shadow: 0 12px 28px rgba(0,0,0,.2); }
+    body.welcome-mode a.qr-start, body.welcome-mode a.qr-start:hover { color: #2F4F57; }
+    body.app-mode::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 300px; border-radius: 0 0 40px 40px;
+      background: radial-gradient(140% 120% at 100% 0%, #4C7A6E 0%, #2F4F57 55%, #24414A 100%); }
+    body.app-mode::after { content: ""; position: absolute; z-index: -1; width: 260px; height: 260px; right: -90px; top: -90px; border-radius: 50%; background: rgba(255,255,255,.06); }
+    body.app-mode { background: #FBF7E8; }
+    body.app-mode .hello h2, body.app-mode .panel-title { color: #fff; }
+    body.app-mode .hello-sub { margin: .1rem 0 .6rem; color: #DCE7E4; font-size: 17px; }
+    body.app-mode .date-chip { background: rgba(255,255,255,.16); color: #fff; box-shadow: none; }
+    .connected-chip { display: inline-flex; align-items: center; margin: 0; padding: .3rem .8rem; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font-size: 14px; font-weight: 700; }
+    .connected-chip .dot { background: #8FD3B5; box-shadow: 0 0 0 4px rgba(143,211,181,.25); }
+    body.app-mode #meds-panel > .secondary-text, body.app-mode #info-panel > .secondary-text { color: #DCE7E4; }
+    body.app-mode #meds-panel > .secondary-text strong, body.app-mode #info-panel > .secondary-text strong { color: #fff; }
+    body.app-mode .hero { background: #fff; color: #1F3439; box-shadow: 0 2px 4px rgba(31,52,57,.06), 0 14px 32px rgba(31,52,57,.14); }
+    body.app-mode .hero h2 { color: #1F3439; }
+    body.app-mode .hero p, body.app-mode .ring-label span { color: #4E605F; }
+    body.app-mode .ring-bg { stroke: #EEF2F1; }
+    body.app-mode .ring-label strong { color: #2F4F57; }
   </style>
 </head>
-<body>
+<body class="welcome-mode">
   <header class="app-header">
     <div class="brand" aria-label="MedSync">
       <div class="logo-square">
@@ -274,15 +330,39 @@
   <main>
     <section id="signed-out" class="welcome-screen" aria-labelledby="welcome-heading">
       <div class="welcome-copy">
-        <div class="welcome-mark" aria-hidden="true">
-          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#2F4F57"
-            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="6" y="2.5" width="12" height="4" rx="1.3" fill="#2F4F57"/>
-            <path d="M7 6.5h10v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/>
-            <rect x="8.8" y="10.5" width="6.4" height="6.5" rx="1" fill="#FFFFFF" stroke="none"/>
-            <path d="M10 13.9l1.6 1.6 2.6-3" stroke="#C2562A" stroke-width="1.9"/>
-          </svg>
-        </div>
+        <div class="welcome-art"><svg class="illo" viewBox="0 0 280 260" role="img" aria-label="A clinician holding a phone that shows a medicine checklist">
+  <defs><clipPath id="cl"><circle cx="140" cy="136" r="112"/></clipPath></defs>
+  <circle cx="140" cy="136" r="112" fill="#FBF7E8"/>
+  <g clip-path="url(#cl)">
+    <path d="M98 262 L102 128 C104 106 118 96 132 94 L148 94 C162 96 176 106 178 128 L182 262 Z" fill="#FFFFFF" stroke="#DCD6BC" stroke-width="2"/>
+    <path d="M131 94 L140 122 L149 94 Z" fill="#3D6B5E"/>
+    <path d="M131 95 L140 150 M149 95 L140 150" stroke="#DCD6BC" stroke-width="2" fill="none"/>
+    <path d="M140 150 V262" stroke="#E8E2C8" stroke-width="2"/>
+    <rect x="113" y="132" width="15" height="19" rx="3" fill="#E3EAE8"/><rect x="116" y="136" width="9" height="3" rx="1.5" fill="#8A9E9B"/>
+    <rect x="151" y="168" width="18" height="14" rx="3" fill="none" stroke="#DCD6BC" stroke-width="2"/>
+    <path d="M155 168 V160 M160 168 V158" stroke="#F0905C" stroke-width="2.5" stroke-linecap="round"/><path d="M165 168 V161" stroke="#2F4F57" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M110 110 C100 132 97 168 99 206 L112 207 C111 172 113 142 120 120 Z" fill="#FFFFFF" stroke="#DCD6BC" stroke-width="2"/>
+    <circle cx="105" cy="211" r="7.5" fill="#B9785A"/>
+  </g>
+  <rect x="133" y="78" width="14" height="18" rx="5" fill="#A8694D"/>
+  <ellipse cx="140" cy="60" rx="20" ry="23" fill="#B9785A"/>
+  <circle cx="140" cy="31" r="10" fill="#2A2523"/>
+  <path d="M119 63 C116 41 128 35 140 35 C153 35 164 41 161 63 C158 53 150 47 140 47 C130 47 122 53 119 63 Z" fill="#2A2523"/>
+  <path d="M170 106 C184 114 192 134 194 152 L182 156 C178 140 172 126 164 118 Z" fill="#FFFFFF" stroke="#DCD6BC" stroke-width="2"/>
+  <g transform="rotate(10 204 150)">
+    <rect x="186" y="112" width="40" height="70" rx="9" fill="#2F4F57"/>
+    <rect x="190" y="119" width="32" height="56" rx="6" fill="#FFFFFF"/>
+    <circle cx="197" cy="130" r="3" fill="#E0834F"/><rect x="202" y="128.5" width="14" height="3" rx="1.5" fill="#C9D8D3"/>
+    <circle cx="197" cy="142" r="3" fill="#8A9E9B"/><rect x="202" y="140.5" width="12" height="3" rx="1.5" fill="#C9D8D3"/>
+    <circle cx="197" cy="154" r="3" fill="#D2BD45"/><rect x="202" y="152.5" width="13" height="3" rx="1.5" fill="#C9D8D3"/>
+    <rect x="194" y="163" width="24" height="7" rx="3.5" fill="#2F4F57"/>
+  </g>
+  <circle cx="189" cy="158" r="8" fill="#B9785A"/>
+  <circle cx="232" cy="108" r="13" fill="#3D6B5E"/><path d="M226 108l4 4 8-8.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-35 58 92)"><rect x="40" y="84" width="36" height="16" rx="8" fill="#FFFFFF" stroke="#2F4F57" stroke-width="2.5"/><path d="M58 85.2h10a6.8 6.8 0 0 1 0 13.6H58z" fill="#F0905C"/></g>
+  <path d="M60 150v10M55 155h10" stroke="#D2BD45" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="226" cy="196" r="7" fill="#F7E1DA"/>
+</svg></div>
         <h2 id="welcome-heading" class="welcome-title">All your medicines, in <em>one list.</em></h2>
         <p class="welcome-sentence">Your clinic sets you up in a minute. Then share one up-to-date list with every doctor you see.</p>
       </div>
@@ -304,7 +384,8 @@
         <div class="hello">
           <p id="today-date" class="date-chip"></p>
           <h2 id="greeting">Good day</h2>
-          <p id="connected" class="secondary-text"><span class="dot" aria-hidden="true"></span>Connected to SMART Demo Clinic</p>
+          <p class="hello-sub">Let’s keep your medicines on track.</p>
+          <p id="connected" class="connected-chip"><span class="dot" aria-hidden="true"></span>Connected to SMART Demo Clinic</p>
         </div>
         <section class="hero" aria-labelledby="todays-medicines-heading">
           <div class="ring" aria-hidden="true">
@@ -317,18 +398,30 @@
             <span id="taken-count" class="visually-hidden" role="status" aria-live="polite"></span>
           </div>
         </section>
-        <div class="quick-grid">
-          <button id="meds-link" class="quick" type="button"><span class="q-icon blush"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z"/><path d="M7 10l7 7"/></svg></span><strong>My medicines</strong><span>How to take them</span></button>
-          <button id="doctor-share-link" class="quick" type="button"><span class="q-icon sage"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v2M17 20h4M20 18v3"/></svg></span><strong>Show my doctor</strong><span>Make a QR code</span></button>
-          <button id="info-link" class="quick" type="button"><span class="q-icon mustard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><strong>My info</strong><span>Weight, allergies</span></button>
-          <button id="changes-link" class="quick" type="button"><span class="q-icon orange"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><em id="changes-badge" class="badge" hidden></em></span><strong>What’s changed</strong><span>New and stopped</span></button>
-        </div>
+        <button id="changes-link" class="notice" type="button" hidden>
+          <span class="q-icon orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
+          <span class="notice-text"><strong id="changes-title">Changes to your medicines</strong><span>See what’s new or stopped</span></span>
+          <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
         <section aria-labelledby="take-today-heading">
           <div class="section-head"><h3 id="take-today-heading">To take today</h3><span class="fine-print small">Optional · skipping is fine</span></div>
           <ul id="active-medications" class="med-rows"></ul>
           <p id="medications-empty" class="secondary-text" hidden></p>
           <p class="fine-print small">Ticks are saved on this device only.</p>
         </section>
+        <button id="doctor-share-link" class="doctor-card" type="button">
+          <svg class="doc-illo" viewBox="0 0 120 110" aria-hidden="true">
+  <circle cx="60" cy="58" r="48" fill="#E3EAE8"/>
+  <rect x="34" y="22" width="52" height="70" rx="9" fill="#FFFFFF" stroke="#2F4F57" stroke-width="3"/>
+  <rect x="47" y="16" width="26" height="12" rx="5" fill="#2F4F57"/>
+  <rect x="44" y="38" width="13" height="13" rx="2" fill="#2F4F57"/><rect x="63" y="38" width="13" height="13" rx="2" fill="#2F4F57"/><rect x="44" y="57" width="13" height="13" rx="2" fill="#2F4F57"/>
+  <rect x="47" y="41" width="7" height="7" fill="#fff"/><rect x="66" y="41" width="7" height="7" fill="#fff"/><rect x="47" y="60" width="7" height="7" fill="#fff"/>
+  <rect x="63" y="57" width="5" height="5" fill="#2F4F57"/><rect x="71" y="62" width="5" height="8" fill="#2F4F57"/><rect x="63" y="66" width="5" height="4" fill="#2F4F57"/>
+  <path d="M46 80h28" stroke="#DCD6BC" stroke-width="4" stroke-linecap="round"/>
+  <path d="M92 30c-3.5-4-9.5-1-8 4 1 3 8 8 8 8s7-5 8-8c1.5-5-4.5-8-8-4z" fill="#F0905C"/>
+</svg>
+          <span class="doc-text"><strong>Seeing a doctor?</strong><span>Show them one QR code instead of filling out forms.</span><span class="doc-cta">Make my QR code</span></span>
+        </button>
         <p class="fine-print small">Shows records shared by your clinic only. Some information may be missing or out of date.</p>
         <p><a href="./" id="sign-out">Sign out</a></p>
       </section>
@@ -435,8 +528,6 @@
     }
 
     document.getElementById("doctor-share-link").addEventListener("click", function () { showTab("share"); });
-    document.getElementById("meds-link").addEventListener("click", function () { showTab("meds"); });
-    document.getElementById("info-link").addEventListener("click", function () { showTab("info"); });
     document.getElementById("changes-link").addEventListener("click", function () {
       showTab("meds");
       var card = document.getElementById("changes-card");
@@ -511,6 +602,8 @@
 
     function showData(data) {
       document.getElementById("signed-out").hidden = true;
+      document.body.classList.remove("welcome-mode");
+      document.body.classList.add("app-mode");
       document.getElementById("record").hidden = false;
       document.getElementById("bottom-nav").hidden = false;
       showTab("home");
@@ -706,9 +799,8 @@
         list.appendChild(li);
       });
       document.getElementById("changes-card").hidden = rows.length === 0;
-      var badge = document.getElementById("changes-badge");
-      badge.hidden = rows.length === 0;
-      badge.textContent = rows.length;
+      document.getElementById("changes-link").hidden = rows.length === 0;
+      document.getElementById("changes-title").textContent = rows.length === 1 ? "1 change to your medicines" : rows.length + " changes to your medicines";
     }
 
     function reportedStopped(m) {
