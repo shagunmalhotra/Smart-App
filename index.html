@@ -277,7 +277,7 @@
       }).catch(function () { return { items: [], failed: true }; });
     }
 
-    // Requests the selected patient observation codes, reads Bundle entries, and reports failure without hiding identity.
+    // Reads a patient-scoped Bundle for an existing IPS section; unavailable sections display as empty.
     function search(client, type, patientId) {
       return client.request(type + "?patient=" + encodeURIComponent(patientId) + "&_count=20")
         .then(function (bundle) {
