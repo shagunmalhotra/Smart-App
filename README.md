@@ -292,6 +292,7 @@ These are plans, not features of the current demo.
 - **Invite at a visit:** during a visit, clinic staff tap "Invite to MedSync" in the patient's chart. A QR code holds the clinic's FHIR server address and a one-time setup code linked to the patient's record.
 - **Scan and confirm:** the patient downloads MedSync and scans the code. A one-time code is texted to the phone number already in the chart, which confirms it's the patient without creating another password.
 - **Sign in at the clinic:** the patient signs in on the clinic's own login page (their patient-portal account) and approves MedSync's read-only access. MedSync never sees that password.
+- **Assumption:** this relies on the clinic's EHR having a patient portal (for example MyChart) with SMART patient access turned on. If the patient doesn't have a portal account yet, the clinic can activate one when it sends the MedSync invite.
 
 **How a clinic connects**
 
