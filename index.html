@@ -526,12 +526,17 @@
       if (!card.hidden) card.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    FHIR.oauth2.ready()
-      .then(loadData)
-      .then(showData)
-      .catch(function (error) {
-        if (cameBackFromAuth) showError(error);
-      });
+    // Only open the app right after a sign-in. Opening the page fresh (or a
+    // refresh) always starts at the welcome screen, and any old sign-in saved
+    // in this tab is cleared so the next person can't see the last one's data.
+    if (cameBackFromAuth) {
+      FHIR.oauth2.ready()
+        .then(loadData)
+        .then(showData)
+        .catch(showError);
+    } else {
+      try { sessionStorage.clear(); } catch (e) {}
+    }
 
     document.getElementById("sign-out").addEventListener("click", function (event) {
       event.preventDefault();
